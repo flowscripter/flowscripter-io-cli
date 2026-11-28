@@ -37,6 +37,28 @@ Via [Winget](https://github.com/microsoft/winget-cli):
 You can download and extract the binary zip files from the
 [releases](https://github.com/flowscripter/flowscripter-io-cli/releases) page.
 
+## Upgrading
+
+`flowscripter-io-cli --upgrade` checks the latest GitHub release and, when it
+is newer, installs it with the method the CLI was installed with: Homebrew on
+macOS, the install script on Linux, winget on Windows, or the release zip
+otherwise. When the installed version is already the latest it says so.
+
+`--install-method=<method>` overrides the detected method. The allowed methods
+are `homebrew` and `github-release` on macOS, `linux-script` and
+`github-release` on Linux, and `winget` and `github-release` on Windows.
+
+The first interactive run asks once whether to enable automatic upgrades. With
+"Yes", each later run checks for and installs a newer version before running
+the command. With "No", it never asks again. The answer is stored in the
+configuration file, `~/.flowscripteriocli.json` by default; remove the
+`upgrade-status` entry under `key-values` to be asked again. Non-interactive
+runs (no TTY) never prompt, and a failed version check never stops the
+command.
+
+The global `--config <path>` option sets a different configuration file, and
+the `config:*` commands manage stored default option values.
+
 ## Locations
 
 Every command addresses data through a location argument: `--source` and
