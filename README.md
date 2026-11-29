@@ -1,8 +1,9 @@
 # flowscripter-io-cli
 
-[![version](https://img.shields.io/github/v/release/flowscripter/flowscripter-io-cli?sort=semver)](https://github.com/flowscripter/flowscripter-io-cli/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/flowscripter-io-cli/release-bun-executable.yml)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/flowscripter-io-cli)](https://github.com/flowscripter/flowscripter-io-cli/blob/main/LICENSE)
+[![version](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/version.svg)](https://github.com/flowscripter/flowscripter-io-cli/releases)
+[![build](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
+[![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli/blob/main/LICENSE)
 
 > CLI for the
 > [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework),
