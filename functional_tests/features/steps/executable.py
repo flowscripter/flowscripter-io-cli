@@ -50,3 +50,10 @@ def step_impl(context, text):
 def step_impl(context, text):
     assert text not in context.subprocess_wrapper.stdout, \
         'expected {!r} not in stdout {!r}'.format(text, context.subprocess_wrapper.stdout)
+
+
+@then('the stdout should contain either "{first}" or "{second}"')
+def step_impl(context, first, second):
+    stdout = context.subprocess_wrapper.stdout
+    assert first in stdout or second in stdout, \
+        'expected {!r} or {!r} in stdout {!r}'.format(first, second, stdout)

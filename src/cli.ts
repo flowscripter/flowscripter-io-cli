@@ -4,6 +4,7 @@ import {
   SyntaxHighlighterServiceProvider,
   launchMultiCommandCLI,
 } from "@flowscripter/dynamic-cli-framework";
+import { SupportedArch, SupportedOs } from "@flowscripter/dynamic-cli-framework-api";
 import { createCopyCommand } from "./commands/copy.ts";
 import { createDeleteCommand } from "./commands/delete.ts";
 import { createGetPropertiesCommand } from "./commands/get-properties.ts";
@@ -20,10 +21,15 @@ import packageJson from "../package.json";
 
 export function getCLIFeatureOptions(): BaseCLIFeatureOptions {
   return {
+    // The key-value service, backed by the config file, stores the auto-upgrade answer.
+    configFileSupportEnabled: true,
+    keyValueServiceEnabled: true,
     argumentPrompterServiceEnabled: true,
     // The spawn service lets plugin:add/plugin:remove quote the package manager output and
     // clear it on success.
     spawnServiceEnabled: true,
+    fetchServiceEnabled: true,
+    upgradeServiceEnabled: true,
     pluginServiceEnabled: true,
     pluginServiceRemoteConfig: {
       name: "npmjs",
@@ -33,6 +39,31 @@ export function getCLIFeatureOptions(): BaseCLIFeatureOptions {
     pluginServiceLocalConfig: {
       nodeModulesPath: getPluginsNodeModulesPath(),
       packageJsonNamespace: PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE,
+    },
+    upgradeLocationsConfig: {
+      supportedPlatforms: [
+        { os: SupportedOs.LINUX, arch: SupportedArch.X64 },
+        { os: SupportedOs.LINUX, arch: SupportedArch.ARM64 },
+        { os: SupportedOs.MACOS, arch: SupportedArch.ARM64 },
+        { os: SupportedOs.WINDOWS, arch: SupportedArch.X64 },
+        { os: SupportedOs.WINDOWS, arch: SupportedArch.ARM64 },
+      ],
+      githubRelease: {
+        owner: "flowscripter",
+        repo: "flowscripter-io-cli",
+        assetPattern: "flowscripter-io-cli_{os}_{arch}.zip",
+      },
+      linuxScript: {
+        scriptUrl:
+          "https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/main/script/install.sh",
+      },
+      homebrew: {
+        tap: "flowscripter/tap",
+        formula: "flowscripter-io-cli",
+      },
+      winget: {
+        packageId: "Flowscripter.flowscripter-io-cli",
+      },
     },
   };
 }
