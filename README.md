@@ -1,8 +1,8 @@
 # flowscripter-io-cli
 
 [![version](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/version.svg)](https://github.com/flowscripter/flowscripter-io-cli/releases)
-[![build](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml)
-[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
+[![build](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain+is%3Asuccess)
+[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli/blob/badges/coverage.md)
 [![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli/blob/main/LICENSE)
 
 > CLI for [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework)
