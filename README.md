@@ -5,10 +5,7 @@
 [![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli/actions/workflows/release-bun-executable.yml?query=branch%3Amain)
 [![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli/blob/main/LICENSE)
 
-> CLI for the
-> [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework),
-> built on
-> [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)
+> CLI for [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework)
 
 ## Installation
 
