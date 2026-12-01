@@ -21,7 +21,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.2.13",
+    "@flowscripter/dynamic-cli-framework": "^12.2.16",
     "@flowscripter/dynamic-cli-framework-api": "^5.1.13",
     "@flowscripter/dynamic-plugin-framework": "^2.3.10",
     "@flowscripter/flowscripter-io-cli-hash-native": "^2.0.13",

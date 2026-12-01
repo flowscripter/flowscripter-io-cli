@@ -109,7 +109,10 @@ Common behaviour:
 - Any required argument omitted on the command line is prompted for
   interactively, via
   [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)'s
-  `ArgumentPrompterService`.
+  `ArgumentPrompterService`. Optional location fields such as `filename` and
+  `pattern` can be skipped with Enter, and each optional per-protocol group is
+  confirmed first (default No), so only the chosen protocol's fields are asked
+  for.
 
 ## Provider Plugins
 
