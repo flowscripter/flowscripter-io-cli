@@ -5,7 +5,7 @@
     "": {
       "name": "@flowscripter/flowscripter-io-cli",
       "dependencies": {
-        "@flowscripter/dynamic-cli-framework": "^12.2.16",
+        "@flowscripter/dynamic-cli-framework": "^12.2.19",
         "@flowscripter/dynamic-cli-framework-api": "^5.1.13",
         "@flowscripter/dynamic-plugin-framework": "^2.3.10",
         "@flowscripter/flowscripter-io-cli-hash-native": "^2.0.13",
@@ -26,7 +26,7 @@
     },
   },
   "packages": {
-    "@flowscripter/dynamic-cli-framework": ["@flowscripter/dynamic-cli-framework@12.2.16", "", { "dependencies": { "@flowscripter/dynamic-cli-framework-api": "^5.1.13", "@flowscripter/dynamic-plugin-framework": "^2.3.10", "emphasize": "^7.0.0", "fastest-levenshtein": "^1.0.16", "figlet": "^1.13.0", "highlight.js": "^11.12.0", "prettier": "^3.10.1", "semver": "^7.8.6", "supports-color": "^11.0.0", "supports-terminal-graphics": "^0.1.0" }, "peerDependencies": { "@decimalturn/toml-patch": "^3.3.1", "typescript": "^7.0.2", "yaml": "^2.9.1" }, "optionalPeers": ["@decimalturn/toml-patch", "yaml"] }, "sha512-1itvXWoAqnCrdyNpWoAhmEMx8lUimS86jwy9nebbuGygFNWPPmV3W73dFPvxBVxvJx5p9TuQacHb1ED/GNOOXw=="],
+    "@flowscripter/dynamic-cli-framework": ["@flowscripter/dynamic-cli-framework@12.2.19", "", { "dependencies": { "@flowscripter/dynamic-cli-framework-api": "^5.1.13", "@flowscripter/dynamic-plugin-framework": "^2.3.10", "emphasize": "^7.0.0", "fastest-levenshtein": "^1.0.16", "figlet": "^1.13.0", "highlight.js": "^11.12.0", "prettier": "^3.10.1", "semver": "^7.8.6", "supports-color": "^11.0.0", "supports-terminal-graphics": "^0.1.0" }, "peerDependencies": { "@decimalturn/toml-patch": "^3.3.1", "typescript": "^7.0.2", "yaml": "^2.9.1" }, "optionalPeers": ["@decimalturn/toml-patch", "yaml"] }, "sha512-cTpq7h6jQi9ty+GODk7zsrp+QgxBAgToRbAN1QZAef6K7iU8FB+ZvBj4WyjvJQBHf5mKLqS8eeG5WF4Zfh9zBA=="],
 
     "@flowscripter/dynamic-cli-framework-api": ["@flowscripter/dynamic-cli-framework-api@5.1.13", "", { "peerDependencies": { "typescript": "^7.0.2" } }, "sha512-RXCuvequ6W4AIfyRA6+Z6zypp+5CvJAaKoy+NV1RBx7OAOn8lu1x0+RdEcjI5OeOKsrsNmexJZG82n0onk4zVA=="],
 
