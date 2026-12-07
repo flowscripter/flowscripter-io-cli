@@ -21,16 +21,16 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.2.21",
-    "@flowscripter/dynamic-cli-framework-api": "^5.1.16",
-    "@flowscripter/dynamic-plugin-framework": "^2.3.11",
+    "@flowscripter/dynamic-cli-framework": "^12.2.22",
+    "@flowscripter/dynamic-cli-framework-api": "^5.1.18",
+    "@flowscripter/dynamic-plugin-framework": "^2.3.12",
     "@flowscripter/flowscripter-io-cli-hash-native": "^2.0.18",
-    "@flowscripter/pluggable-io-framework": "^2.1.21",
-    "@flowscripter/pluggable-io-framework-api": "^3.1.16",
+    "@flowscripter/pluggable-io-framework": "^2.1.23",
+    "@flowscripter/pluggable-io-framework-api": "^3.1.17",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@flowscripter/io-plugin-filesystem": "^2.0.18",
+    "@flowscripter/io-plugin-filesystem": "^2.0.19",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "oxfmt": "0.81.0",
