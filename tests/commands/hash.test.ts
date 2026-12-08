@@ -19,7 +19,12 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await cleanup();
-  await rm(libPath, { recursive: true, force: true });
+  // Windows keeps the loaded native library locked until the process exits.
+  await rm(libPath, { recursive: true, force: true }).catch((error: unknown) => {
+    if (process.platform !== "win32") {
+      throw error;
+    }
+  });
 });
 
 beforeEach(async () => {
