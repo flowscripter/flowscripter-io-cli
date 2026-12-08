@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
@@ -10,13 +10,16 @@ import { createHashCommand } from "../../src/commands/hash.ts";
 let registry: ProviderRegistry;
 let cleanup: () => Promise<void>;
 let root: string;
+let libPath: string;
 
 beforeAll(async () => {
   ({ registry, cleanup } = await installFilesystemPlugin());
+  libPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-lib-test-"));
 });
 
 afterAll(async () => {
   await cleanup();
+  await rm(libPath, { recursive: true, force: true });
 });
 
 beforeEach(async () => {
@@ -29,7 +32,7 @@ afterEach(async () => {
 
 describe("hash", () => {
   test("algorithm option has a curated set of allowable values", () => {
-    const algorithmOption = createHashCommand(registry).options.find(
+    const algorithmOption = createHashCommand(registry, libPath).options.find(
       (option) => option.name === "algorithm",
     ) as { allowableValues?: readonly unknown[] } | undefined;
     expect(algorithmOption?.allowableValues).toEqual(["sha1", "sha256", "sha384", "sha512", "md5"]);
@@ -39,7 +42,7 @@ describe("hash", () => {
     await writeFile(join(root, "a.txt"), "hello");
     const { lines, context, progressUpdates } = createStubContext();
 
-    await createHashCommand(registry).execute(context, {
+    await createHashCommand(registry, libPath).execute(context, {
       location: fileLocation(root, { filename: "a.txt" }),
       algorithm: "sha256",
     });
@@ -49,11 +52,24 @@ describe("hash", () => {
     expect(progressUpdates.at(-1)).toBe(5);
   });
 
+  test("installs the native library into the lib folder it is given", async () => {
+    await writeFile(join(root, "a.txt"), "hello");
+    const { context } = createStubContext();
+
+    await createHashCommand(registry, libPath).execute(context, {
+      location: fileLocation(root, { filename: "a.txt" }),
+      algorithm: "sha256",
+    });
+
+    const files = await readdir(libPath, { recursive: true });
+    expect(files.some((file) => file.includes("flowscripter_io_cli_hash_native"))).toBe(true);
+  });
+
   test("hashes a file with a non-sha256 algorithm via the Bun.CryptoHasher fallback", async () => {
     await writeFile(join(root, "a.txt"), "hello");
     const { lines, context } = createStubContext();
 
-    await createHashCommand(registry).execute(context, {
+    await createHashCommand(registry, libPath).execute(context, {
       location: fileLocation(root, { filename: "a.txt" }),
       algorithm: "sha1",
       "payload-kind": "js",
@@ -67,7 +83,7 @@ describe("hash", () => {
     const { context } = createStubContext();
 
     await expect(
-      createHashCommand(registry).execute(context, {
+      createHashCommand(registry, libPath).execute(context, {
         location: fileLocation(root),
         algorithm: "sha256",
       }),

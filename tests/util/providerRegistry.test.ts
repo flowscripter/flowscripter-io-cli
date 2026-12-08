@@ -7,10 +7,11 @@ import { createProviderRegistry } from "../../src/util/providerRegistry.ts";
 import { installFilesystemPlugin } from "../fixtures/pluginStore.ts";
 
 describe("createProviderRegistry", () => {
+  let pluginsPath: string;
   let cleanup: () => Promise<void>;
 
   beforeAll(async () => {
-    ({ cleanup } = await installFilesystemPlugin());
+    ({ pluginsPath, cleanup } = await installFilesystemPlugin());
   });
 
   afterAll(async () => {
@@ -18,7 +19,7 @@ describe("createProviderRegistry", () => {
   });
 
   test("discovers the provider plugins in the local plugin store", async () => {
-    const registry = await createProviderRegistry();
+    const registry = await createProviderRegistry(pluginsPath);
     expect(registry.getProtocols()).toEqual(["file"]);
     expect(registry.getKinds("file")).toEqual([PayloadKind.Js]);
   });
@@ -27,12 +28,10 @@ describe("createProviderRegistry", () => {
 describe("createProviderRegistry with an empty plugin store", () => {
   test("discovers no protocols", async () => {
     const pluginsPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-empty-plugins-"));
-    process.env.FLOWSCRIPTER_IO_CLI_PLUGINS_PATH = pluginsPath;
     try {
-      const registry = await createProviderRegistry();
+      const registry = await createProviderRegistry(pluginsPath);
       expect(registry.getProtocols()).toEqual([]);
     } finally {
-      delete process.env.FLOWSCRIPTER_IO_CLI_PLUGINS_PATH;
       await rm(pluginsPath, { recursive: true, force: true });
     }
   });

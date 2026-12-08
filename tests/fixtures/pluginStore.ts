@@ -9,10 +9,11 @@ import { createProviderRegistry } from "../../src/util/providerRegistry.ts";
  * Simulates `flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem`
  * by symlinking the published package (a devDependency purely for tests)
  * into a temp plugin store, then discovers it through the CLI's registry.
- * Returns a cleanup function.
+ * Returns the store path and a cleanup function.
  */
 export async function installFilesystemPlugin(): Promise<{
   registry: ProviderRegistry;
+  pluginsPath: string;
   cleanup: () => Promise<void>;
 }> {
   const pluginsPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-plugins-test-"));
@@ -22,12 +23,11 @@ export async function installFilesystemPlugin(): Promise<{
     join(pluginsPath, "@flowscripter", "io-plugin-filesystem"),
     "junction",
   );
-  process.env.FLOWSCRIPTER_IO_CLI_PLUGINS_PATH = pluginsPath;
-  const registry = await createProviderRegistry();
+  const registry = await createProviderRegistry(pluginsPath);
   return {
     registry,
+    pluginsPath,
     cleanup: async () => {
-      delete process.env.FLOWSCRIPTER_IO_CLI_PLUGINS_PATH;
       await rm(pluginsPath, { recursive: true, force: true });
     },
   };

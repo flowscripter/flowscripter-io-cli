@@ -17,13 +17,19 @@ import { createLocationOption } from "../util/location/createLocationOption.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { payloadKindOption, toPayloadKind } from "../util/payloadKindOption.ts";
 import { createInterruptSignals } from "../util/interruptSignals.ts";
+import { getLibPath } from "../util/pluginsDir.ts";
 
 /**
  * Builds the `hash` command, which consumes a provider's readable stream
  * directly. The first Ctrl-C stops reading and prints the digest of the
- * bytes read so far, marked as stopped; the second cancels.
+ * bytes read so far, marked as stopped; the second cancels. The native
+ * sha256 library is installed into `libPath`, `~/.flowscripter-io-cli/lib`
+ * by default.
  */
-export function createHashCommand(registry: ProviderRegistry): SubCommand {
+export function createHashCommand(
+  registry: ProviderRegistry,
+  libPath: string = getLibPath(),
+): SubCommand {
   return {
     name: "hash",
     description: "Hash a file by piping its readable stream through a hasher",
@@ -81,7 +87,7 @@ export function createHashCommand(registry: ProviderRegistry): SubCommand {
           signals.signal.addEventListener("abort", cancel);
           digestHex =
             algorithm === "sha256"
-              ? await hashWithNativeSha256(reader, onChunk)
+              ? await hashWithNativeSha256(reader, libPath, onChunk)
               : await hashWithBunCryptoHasher(reader, algorithm, onChunk);
           signals.signal.throwIfAborted();
           stopped = signals.stop.aborted;
@@ -110,9 +116,10 @@ function toHex(bytes: Uint8Array): string {
 
 async function hashWithNativeSha256(
   reader: ReadableStreamDefaultReader<Item>,
+  libPath: string,
   onChunk: (chunkLength: number) => void,
 ): Promise<string> {
-  await initNativeLib();
+  await initNativeLib({ installDir: libPath });
   const hasher = new Sha256Hasher();
   for (;;) {
     const { done, value } = await reader.read();

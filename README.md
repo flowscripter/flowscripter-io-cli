@@ -128,6 +128,19 @@ one protocol, can be installed side by side:
 flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem
 ```
 
+### Installed Files
+
+Everything the CLI installs is kept under `~/.flowscripter-io-cli`:
+
+- `plugins`: plugins added with `plugin:add`.
+- `lib`: native libraries, downloaded on first use and checked against their
+  published SHA-256. This holds the library behind `hash --algorithm sha256`
+  and those of native plugins such as
+  `@flowscripter/io-plugin-filesystem-native`.
+
+Earlier releases kept native libraries in `~/.flowscripter/lib`. That folder is
+no longer read, and can be deleted.
+
 ## Usage
 
 Once installed (see [Installation](#installation)):

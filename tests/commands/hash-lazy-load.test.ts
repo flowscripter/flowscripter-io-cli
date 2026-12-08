@@ -17,6 +17,7 @@ test("importing the hash command does not resolve or download the native library
     );
     expect(await proc.exited).toBe(0);
     expect(existsSync(join(home, ".flowscripter"))).toBe(false);
+    expect(existsSync(join(home, ".flowscripter-io-cli", "lib"))).toBe(false);
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
