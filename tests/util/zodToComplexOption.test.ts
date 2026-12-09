@@ -16,14 +16,39 @@ describe("zodToComplexOption", () => {
     ]);
   });
 
-  test("marks optional and defaulted fields as optional", () => {
+  test("marks optional and defaulted fields as optional and passes defaults through", () => {
     const properties = zodToComplexOption(
-      z.object({ path: z.string().default("/"), filename: z.string().optional() }),
+      z.object({
+        path: z.string().default("/"),
+        filename: z.string().optional(),
+        retries: z.number().optional().default(3),
+        force: z.boolean().default(false),
+      }),
     );
 
     expect(properties).toEqual([
-      { name: "path", description: "path", type: ValueTypeName.STRING, isOptional: true },
+      {
+        name: "path",
+        description: "path",
+        type: ValueTypeName.STRING,
+        isOptional: true,
+        defaultValue: "/",
+      },
       { name: "filename", description: "filename", type: ValueTypeName.STRING, isOptional: true },
+      {
+        name: "retries",
+        description: "retries",
+        type: ValueTypeName.NUMBER,
+        isOptional: true,
+        defaultValue: 3,
+      },
+      {
+        name: "force",
+        description: "force",
+        type: ValueTypeName.BOOLEAN,
+        isOptional: true,
+        defaultValue: false,
+      },
     ]);
   });
 

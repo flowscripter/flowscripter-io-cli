@@ -1,5 +1,7 @@
 import os
+import shutil
 import sys
+import tempfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from behave import when, then
@@ -13,6 +15,20 @@ def step_impl(context, args):
     args = args.replace('{bucket}', context.s3_bucket or '')
     wrapper = SubprocessWrapper(context.executable)
     wrapper.run(args)
+    context.subprocess_wrapper = wrapper
+
+
+@when('the executable stdout is captured with no plugins installed for "{args}"')
+def step_impl(context, args):
+    # A fresh home folder has an empty ~/.flowscripter-io-cli plugin store.
+    home = tempfile.mkdtemp(prefix='flowscripter-io-cli-home-')
+    env = dict(os.environ, HOME=home, USERPROFILE=home)
+    args = args.replace('{workdir}', context.workdir or '')
+    wrapper = SubprocessWrapper(context.executable)
+    try:
+        wrapper.run(args, env=env)
+    finally:
+        shutil.rmtree(home, ignore_errors=True)
     context.subprocess_wrapper = wrapper
 
 
@@ -57,3 +73,4 @@ def step_impl(context, first, second):
     stdout = context.subprocess_wrapper.stdout
     assert first in stdout or second in stdout, \
         'expected {!r} or {!r} in stdout {!r}'.format(first, second, stdout)
+

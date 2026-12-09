@@ -3,7 +3,12 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  emptyRegistry,
+  fileLocation,
+  fileLocationFields,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createGetPropertiesCommand } from "../../src/commands/get-properties.ts";
 
@@ -48,5 +53,19 @@ describe("get-properties", () => {
         location: fileLocation(root, { pattern: "*" }),
       }),
     ).rejects.toThrow("get-properties does not accept a pattern location");
+  });
+
+  test("offers the path/filename location fields", () => {
+    expect(fileLocationFields(createGetPropertiesCommand(registry), "location")).toEqual([
+      "path?",
+      "filename?",
+    ]);
+  });
+
+  test("fails naming plugin:add when no provider is installed", async () => {
+    const { context } = createStubContext();
+    await expect(createGetPropertiesCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+      "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
+    );
   });
 });

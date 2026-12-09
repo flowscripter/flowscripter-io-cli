@@ -48,6 +48,23 @@ Feature: IO commands
     Then the captured process should complete with exit code 0
     And the stdout should contain "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
 
+  Scenario: hash accepts the protocol after the protocol's fields
+    Given a file "a.txt" containing "hello" in the working directory
+    When the executable stdout is captured for "hash --location.file.path={workdir} --location.file.filename=a.txt --location.protocol=file"
+    Then the captured process should complete with exit code 0
+    And the stdout should contain "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+
+  Scenario: hash does not offer a pattern
+    Given a file "a.txt" containing "hello" in the working directory
+    When the executable stdout is captured for "hash --location.protocol=file --location.file.path={workdir} --location.file.filename=a.txt --location.file.pattern=*.txt"
+    Then the captured process should complete with exit code 1
+    And the stderr should contain "--location.file.pattern (unknown property)"
+
+  Scenario: hash with no plugin installed names plugin:add
+    When the executable stdout is captured with no plugins installed for "hash"
+    Then the captured process should complete with exit code 3
+    And the stderr should contain "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>"
+
   Scenario: copy with a pattern copies only the matching files
     Given a file "a.txt" containing "hello" in the working directory
     And a file "b.log" containing "hello" in the working directory
@@ -100,10 +117,10 @@ Feature: IO commands
     Then the captured process should complete with exit code 3
     And the stderr should contain "list needs a folder or pattern location"
 
-  Scenario: hash rejects a folder location
+  Scenario: hash without a filename is an invalid argument
     When the executable stdout is captured for "hash --location.protocol=file --location.file.path={workdir}"
-    Then the captured process should complete with exit code 3
-    And the stderr should contain "hash needs a single entry location"
+    Then the captured process should complete with exit code 1
+    And the stderr should contain "location.file.filename (missing value)"
 
   Scenario: an unknown location protocol is rejected
     When the executable stdout is captured for "list --location.protocol=bogus --location.file.path={workdir}"

@@ -3,7 +3,12 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  emptyRegistry,
+  fileLocation,
+  fileLocationFields,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createListCommand } from "../../src/commands/list.ts";
 
@@ -74,5 +79,20 @@ describe("list", () => {
       properties: { name: string; allowableValues?: readonly unknown[] }[];
     };
     expect(location.properties[0]?.allowableValues).toEqual(["file"]);
+  });
+
+  test("offers the path/filename/pattern location fields", () => {
+    expect(fileLocationFields(createListCommand(registry), "location")).toEqual([
+      "path?",
+      "filename?",
+      "pattern?",
+    ]);
+  });
+
+  test("fails naming plugin:add when no provider is installed", async () => {
+    const { context } = createStubContext();
+    await expect(createListCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+      "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
+    );
   });
 });

@@ -67,11 +67,23 @@ location has a `protocol` and one group of fields per installed protocol:
   the protocols of the installed provider plugins.
 - `--location.file.path=/data` and the other fields of the selected protocol
   are taken from that protocol's provider plugin, and are validated against
-  it.
+  it. The selected protocol's group is required, a field for any other
+  protocol is an error, and the arguments can be given in any order.
 - For `file` (and other protocols with folders), a location with a
   `filename` addresses one file, one with a `pattern` (a glob such as
   `*.txt`) addresses the matching files in `path`, and one with neither
   addresses the whole `path` folder.
+- Each command offers only the fields for what it can address:
+
+  | Location                                     | Addresses                 | `filename` | `pattern`   |
+  | -------------------------------------------- | ------------------------- | ---------- | ----------- |
+  | `hash`                                       | a file                    | required   | not offered |
+  | `delete`, `get-properties`, `set-properties` | a file or folder          | optional   | not offered |
+  | `copy`/`move` `--dest`                       | a file or folder          | optional   | not offered |
+  | `list`, `copy`/`move` `--source`             | a file, folder or pattern | optional   | optional    |
+
+  Protocols whose location is a single `url` (`http`, `https`) are the same
+  for every command.
 
 `flowscripter-io-cli <command> --help` lists the fields of every installed
 protocol.
@@ -109,10 +121,16 @@ Common behaviour:
 - Any required argument omitted on the command line is prompted for
   interactively, via
   [dynamic-cli-framework](https://github.com/flowscripter/dynamic-cli-framework)'s
-  `ArgumentPrompterService`. Optional location fields such as `filename` and
-  `pattern` can be skipped with Enter, and each optional per-protocol group is
-  confirmed first (default No), so only the chosen protocol's fields are asked
-  for.
+  `ArgumentPrompterService`. For a location, the protocol is asked first (as
+  a choice, even when only one protocol is installed), then only that
+  protocol's fields from the table above: for example `hash` with `file`
+  asks for `path` (Enter accepts the default `/`) and `filename`, and with
+  `https` asks for `url` only. Optional fields such as `pattern` can be
+  skipped with Enter. Prompted values are validated like command-line ones.
+- With no provider plugin installed, every command that takes a location
+  exits with `No IO provider plugin is installed. Install one with:
+  flowscripter-io-cli plugin:add <package>` and prompts for nothing.
+  `--help` and `plugin:add` still work.
 
 ## Provider Plugins
 
