@@ -21,12 +21,12 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.2.22",
-    "@flowscripter/dynamic-cli-framework-api": "^5.1.18",
+    "@flowscripter/dynamic-cli-framework": "^12.3.0",
+    "@flowscripter/dynamic-cli-framework-api": "^5.2.0",
     "@flowscripter/dynamic-plugin-framework": "^2.3.12",
     "@flowscripter/flowscripter-io-cli-hash-native": "^2.1.0",
     "@flowscripter/pluggable-io-framework": "^2.1.23",
-    "@flowscripter/pluggable-io-framework-api": "^3.1.17",
+    "@flowscripter/pluggable-io-framework-api": "^3.1.18",
     "zod": "^4.6.7"
   },
   "devDependencies": {

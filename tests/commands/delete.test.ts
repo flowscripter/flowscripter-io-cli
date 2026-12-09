@@ -4,7 +4,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Icon } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  emptyRegistry,
+  fileLocation,
+  fileLocationFields,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createDeleteCommand } from "../../src/commands/delete.ts";
 
@@ -40,5 +45,19 @@ describe("delete", () => {
     await expect(stat(join(root, "a.txt"))).rejects.toThrow();
     expect(spinnerMessages).toEqual([`Deleting ${join(root, "a.txt")}...`]);
     expect(icons).toEqual([Icon.SUCCESS]);
+  });
+
+  test("offers the path/filename location fields", () => {
+    expect(fileLocationFields(createDeleteCommand(registry), "location")).toEqual([
+      "path?",
+      "filename?",
+    ]);
+  });
+
+  test("fails naming plugin:add when no provider is installed", async () => {
+    const { context } = createStubContext();
+    await expect(createDeleteCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+      "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
+    );
   });
 });

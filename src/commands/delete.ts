@@ -8,6 +8,7 @@ import {
 } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { targetKey } from "../util/location/targetKey.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { requireOperation } from "../util/requireOperation.ts";
@@ -17,8 +18,11 @@ export function createDeleteCommand(registry: ProviderRegistry): SubCommand {
     name: "delete",
     description: "Delete a file/folder",
     positionals: [],
-    options: [createLocationOption(registry, "location", "Location to delete")],
+    options: [
+      createLocationOption(registry, "location", "Location to delete", ["entry", "container"]),
+    ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const location = toStructuredLocation(argumentValues.location as Values);
 

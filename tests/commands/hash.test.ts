@@ -3,7 +3,12 @@ import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  emptyRegistry,
+  fileLocation,
+  fileLocationFields,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createHashCommand } from "../../src/commands/hash.ts";
 
@@ -93,5 +98,21 @@ describe("hash", () => {
         algorithm: "sha256",
       }),
     ).rejects.toThrow("hash needs a single entry location");
+  });
+
+  test("offers the path/filename location fields", () => {
+    expect(fileLocationFields(createHashCommand(registry, libPath), "location")).toEqual([
+      "path?",
+      "filename",
+    ]);
+  });
+
+  test("fails naming plugin:add when no provider is installed", async () => {
+    const { context } = createStubContext();
+    await expect(
+      createHashCommand(emptyRegistry, libPath).execute(context, { algorithm: "sha256" }),
+    ).rejects.toThrow(
+      "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
+    );
   });
 });

@@ -12,6 +12,7 @@ interface ZodNode {
     readonly innerType?: ZodNode;
     readonly element?: ZodNode;
     readonly entries?: Record<string, string>;
+    readonly defaultValue?: unknown;
   };
   readonly shape?: Record<string, ZodNode>;
   meta(): Record<string, unknown> | undefined;
@@ -22,34 +23,45 @@ interface Unwrapped {
   readonly isOptional: boolean;
   readonly isSecret: boolean;
   readonly description: string | undefined;
+  readonly defaultValue: unknown;
 }
 
 function unwrap(node: ZodNode): Unwrapped {
   let isOptional = false;
   let isSecret = node.meta()?.secret === true;
   let description = node.meta()?.description as string | undefined;
+  let defaultValue: unknown;
   while (node.def.type === "optional" || node.def.type === "default") {
     isOptional = true;
+    if (node.def.type === "default" && defaultValue === undefined) {
+      defaultValue = node.def.defaultValue;
+    }
     node = node.def.innerType as ZodNode;
     isSecret ||= node.meta()?.secret === true;
     description ??= node.meta()?.description as string | undefined;
   }
-  return { node, isOptional, isSecret, description };
+  return { node, isOptional, isSecret, description, defaultValue };
 }
 
 function toOption(name: string, schema: ZodNode): Option | ComplexOption {
-  const { node, isOptional, isSecret, description } = unwrap(schema);
+  const { node, isOptional, isSecret, description, defaultValue } = unwrap(schema);
   const base = { name, description: description ?? name, ...(isOptional ? { isOptional } : {}) };
+  const scalar = {
+    ...base,
+    ...(defaultValue === undefined
+      ? {}
+      : { defaultValue: defaultValue as string | number | boolean }),
+  };
   switch (node.def.type) {
     case "string":
-      return { ...base, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.STRING };
+      return { ...scalar, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.STRING };
     case "number":
-      return { ...base, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.NUMBER };
+      return { ...scalar, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.NUMBER };
     case "boolean":
-      return { ...base, type: ValueTypeName.BOOLEAN };
+      return { ...scalar, type: ValueTypeName.BOOLEAN };
     case "enum":
       return {
-        ...base,
+        ...scalar,
         type: ValueTypeName.STRING,
         allowableValues: Object.values(node.def.entries ?? {}),
       };
@@ -83,7 +95,8 @@ function toOptions(node: ZodNode): ReadonlyArray<Option | ComplexOption> {
  * strings, numbers and booleans become single-value options (`SECRET` when
  * marked `.meta({ secret: true })`), enums become strings with allowable
  * values, nested objects become nested `ComplexOption`s and arrays of objects
- * become array `ComplexOption`s. Optional and defaulted fields are optional.
+ * become array `ComplexOption`s. Optional and defaulted fields are optional,
+ * and a scalar field's `.default(...)` value becomes its `defaultValue`.
  * A field's `.describe()` text is its description, defaulting to its name.
  * Record fields (free-form key/value maps) have no command line form and are
  * left out.

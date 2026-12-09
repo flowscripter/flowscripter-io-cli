@@ -11,6 +11,7 @@ import {
 } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { targetKey } from "../util/location/targetKey.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 
@@ -19,8 +20,11 @@ export function createGetPropertiesCommand(registry: ProviderRegistry): SubComma
     name: "get-properties",
     description: "Get properties of a file/folder",
     positionals: [],
-    options: [createLocationOption(registry, "location", "Location to inspect")],
+    options: [
+      createLocationOption(registry, "location", "Location to inspect", ["entry", "container"]),
+    ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const prettyPrinterService = context.getServiceById(
         PRETTY_PRINTER_SERVICE_ID,

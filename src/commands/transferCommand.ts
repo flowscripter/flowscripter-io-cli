@@ -17,6 +17,7 @@ import {
 } from "@flowscripter/pluggable-io-framework";
 import { createByteScale } from "../util/byteScale.ts";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { describeTarget } from "../util/location/describeTarget.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { payloadKindOption, toPayloadKind } from "../util/payloadKindOption.ts";
@@ -43,11 +44,16 @@ export function createTransferCommand(
     description: `${verb.title} a file, folder or pattern, using a direct provider ${type} when possible`,
     positionals: [],
     options: [
-      createLocationOption(registry, "source", "Source location"),
-      createLocationOption(registry, "dest", "Destination location"),
+      createLocationOption(registry, "source", "Source location", [
+        "entry",
+        "container",
+        "pattern",
+      ]),
+      createLocationOption(registry, "dest", "Destination location", ["entry", "container"]),
       payloadKindOption,
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const shutdownService = context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService;
 

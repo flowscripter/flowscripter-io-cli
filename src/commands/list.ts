@@ -15,6 +15,7 @@ import {
 } from "@flowscripter/dynamic-cli-framework";
 import { globToRegex, type ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { createInterruptSignals, iterateUntilInterrupted } from "../util/interruptSignals.ts";
 import { requireOperation } from "../util/requireOperation.ts";
@@ -29,7 +30,11 @@ export function createListCommand(registry: ProviderRegistry): SubCommand {
     description: "List files/folders, optionally recursive and filtered by regex or pattern",
     positionals: [],
     options: [
-      createLocationOption(registry, "location", "Folder or pattern location to list"),
+      createLocationOption(registry, "location", "Folder or pattern location to list", [
+        "entry",
+        "container",
+        "pattern",
+      ]),
       {
         name: "recursive",
         description: "List recursively",
@@ -47,6 +52,7 @@ export function createListCommand(registry: ProviderRegistry): SubCommand {
       },
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const prettyPrinterService = context.getServiceById(
         PRETTY_PRINTER_SERVICE_ID,

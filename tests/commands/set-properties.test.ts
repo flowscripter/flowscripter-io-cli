@@ -5,7 +5,12 @@ import { join } from "node:path";
 import { Icon } from "@flowscripter/dynamic-cli-framework";
 import type { ValidationContext } from "@flowscripter/dynamic-cli-framework-api";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  emptyRegistry,
+  fileLocation,
+  fileLocationFields,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createSetPropertiesCommand } from "../../src/commands/set-properties.ts";
 
@@ -69,5 +74,19 @@ describe("set-properties", () => {
       "must be an ISO 8601 date",
     );
     expect(lastModified?.validate?.("2020-01-02", validationContext)).toBeUndefined();
+  });
+
+  test("offers the path/filename location fields", () => {
+    expect(fileLocationFields(createSetPropertiesCommand(registry), "location")).toEqual([
+      "path?",
+      "filename?",
+    ]);
+  });
+
+  test("fails naming plugin:add when no provider is installed", async () => {
+    const { context } = createStubContext();
+    await expect(createSetPropertiesCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+      "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
+    );
   });
 });

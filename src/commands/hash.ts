@@ -14,6 +14,7 @@ import { type Item, PayloadKind } from "@flowscripter/pluggable-io-framework-api
 import { initNativeLib, Sha256Hasher } from "@flowscripter/flowscripter-io-cli-hash-native";
 import { createByteScale } from "../util/byteScale.ts";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { payloadKindOption, toPayloadKind } from "../util/payloadKindOption.ts";
 import { createInterruptSignals } from "../util/interruptSignals.ts";
@@ -35,7 +36,7 @@ export function createHashCommand(
     description: "Hash a file by piping its readable stream through a hasher",
     positionals: [],
     options: [
-      createLocationOption(registry, "location", "Location of the file to hash"),
+      createLocationOption(registry, "location", "Location of the file to hash", ["entry"]),
       {
         name: "algorithm",
         description: "Hash algorithm",
@@ -48,6 +49,7 @@ export function createHashCommand(
       payloadKindOption,
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const shutdownService = context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService;
       const location = toStructuredLocation(argumentValues.location as Values);

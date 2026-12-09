@@ -12,6 +12,7 @@ import {
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import type { EntryPropertyChanges } from "@flowscripter/pluggable-io-framework-api";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
+import { requireProvider } from "../util/requireProvider.ts";
 import { targetKey } from "../util/location/targetKey.ts";
 import { toStructuredLocation } from "../util/location/toStructuredLocation.ts";
 import { requireOperation } from "../util/requireOperation.ts";
@@ -56,7 +57,7 @@ export function createSetPropertiesCommand(registry: ProviderRegistry): SubComma
     description: "Set properties of a file/folder",
     positionals: [],
     options: [
-      createLocationOption(registry, "location", "Location to modify"),
+      createLocationOption(registry, "location", "Location to modify", ["entry", "container"]),
       {
         name: "last-modified",
         description: "Last modified time to apply, as an ISO 8601 date",
@@ -74,6 +75,7 @@ export function createSetPropertiesCommand(registry: ProviderRegistry): SubComma
       ...(propertiesOption ? [propertiesOption] : []),
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
+      requireProvider(registry);
       const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
       const location = toStructuredLocation(argumentValues.location as Values);
       const lastModified = argumentValues["last-modified"] as string | undefined;
