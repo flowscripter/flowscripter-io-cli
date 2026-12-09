@@ -11,10 +11,13 @@ import {
  * provider factory and payload converter. This package has no dependency on
  * any provider plugin; one must be installed first, e.g.
  * `flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem`.
+ * `nodeModulesPath` defaults to that store; tests pass a temp folder.
  */
-export async function createProviderRegistry(): Promise<ProviderRegistry> {
+export async function createProviderRegistry(
+  nodeModulesPath: string = getPluginsNodeModulesPath(),
+): Promise<ProviderRegistry> {
   const repository = new NpmPluginRepository({
-    nodeModulesPath: getPluginsNodeModulesPath(),
+    nodeModulesPath,
     packageJsonNamespace: PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE,
   });
   const registry = new ProviderRegistry(new DefaultPluginManager([repository]));
