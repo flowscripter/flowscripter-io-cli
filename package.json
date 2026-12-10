@@ -21,20 +21,20 @@
     "access": "public"
   },
   "dependencies": {
-    "@flowscripter/dynamic-cli-framework": "^12.3.0",
-    "@flowscripter/dynamic-cli-framework-api": "^5.2.0",
+    "@flowscripter/dynamic-cli-framework": "^12.3.1",
+    "@flowscripter/dynamic-cli-framework-api": "^5.2.1",
     "@flowscripter/dynamic-plugin-framework": "^2.3.12",
-    "@flowscripter/flowscripter-io-cli-hash-native": "^2.1.0",
+    "@flowscripter/flowscripter-io-cli-hash-native": "^2.2.0",
     "@flowscripter/pluggable-io-framework": "^2.1.23",
-    "@flowscripter/pluggable-io-framework-api": "^3.1.18",
+    "@flowscripter/pluggable-io-framework-api": "^3.1.19",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@flowscripter/io-plugin-filesystem": "^2.0.19",
+    "@flowscripter/io-plugin-filesystem": "^2.0.20",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.11",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0"
+    "@types/node": "^26.6.12",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0"
   },
   "peerDependencies": {
     "typescript": "^7.0.2"
