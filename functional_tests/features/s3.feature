@@ -51,3 +51,9 @@ Feature: S3 IO commands
     When the executable stdout is captured for "delete --location.protocol=s3 --location.s3.bucket={bucket} --location.s3.endpoint={endpoint} --location.s3.region=us-east-1 --location.s3.accessKeyId=test --location.s3.secretAccessKey=test --location.s3.path=data --location.s3.filename=a.txt"
     Then the captured process should complete with exit code 0
     And the S3 object "data/a.txt" should not exist
+
+  Scenario: a PermanentIOError thrown by the plugin is recognised by the CLI
+    When the executable stdout is captured for "get-properties --location.protocol=s3 --location.s3.bucket={bucket} --location.s3.endpoint={endpoint} --location.s3.region=us-east-1 --location.s3.accessKeyId=test --location.s3.secretAccessKey=test --location.s3.path=data --location.s3.filename=missing.txt"
+    Then the captured process should complete with exit code 3
+    And the stderr should contain "Permanent IO error: "
+    And the stderr should contain "does not exist"
