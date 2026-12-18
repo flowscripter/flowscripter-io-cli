@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import type { ComplexOption, SubCommand, Values } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import { createProviderRegistry } from "../../src/util/providerRegistry.ts";
+import { registerSharedIOApi } from "../../src/util/sharedModules.ts";
 
 /**
  * Simulates `flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem`
@@ -23,6 +24,7 @@ export async function installFilesystemPlugin(): Promise<{
     join(pluginsPath, "@flowscripter", "io-plugin-filesystem"),
     "junction",
   );
+  registerSharedIOApi();
   const registry = await createProviderRegistry(pluginsPath);
   return {
     registry,

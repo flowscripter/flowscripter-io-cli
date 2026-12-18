@@ -16,7 +16,9 @@ import {
   PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE,
   getPluginsNodeModulesPath,
 } from "./util/pluginsDir.ts";
+import { classifyIOErrors } from "./util/classifyIOErrors.ts";
 import { createProviderRegistry } from "./util/providerRegistry.ts";
+import { registerSharedIOApi } from "./util/sharedModules.ts";
 import packageJson from "../package.json";
 
 export function getCLIFeatureOptions(): BaseCLIFeatureOptions {
@@ -69,6 +71,7 @@ export function getCLIFeatureOptions(): BaseCLIFeatureOptions {
 }
 
 export async function cli(): Promise<void> {
+  registerSharedIOApi();
   const registry = await createProviderRegistry();
   await launchMultiCommandCLI(
     [
@@ -79,7 +82,7 @@ export async function cli(): Promise<void> {
       createCopyCommand(registry),
       createMoveCommand(registry),
       createHashCommand(registry),
-    ],
+    ].map(classifyIOErrors),
     "Example CLI for pluggable-io-framework.",
     "flowscripter-io-cli",
     packageJson.version,

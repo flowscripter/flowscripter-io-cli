@@ -98,17 +98,17 @@ Feature: IO commands
   Scenario: get-properties fails for a missing file
     When the executable stdout is captured for "get-properties --location.protocol=file --location.file.path={workdir} --location.file.filename=missing.txt"
     Then the captured process should complete with exit code 3
-    And the stderr should contain "no such file or directory"
+    And the stderr should contain "Permanent IO error: No such file or directory"
 
   Scenario: delete fails for a missing file
     When the executable stdout is captured for "delete --location.protocol=file --location.file.path={workdir} --location.file.filename=missing.txt"
     Then the captured process should complete with exit code 3
-    And the stderr should contain "no such file or directory"
+    And the stderr should contain "Permanent IO error: No such file or directory"
 
   Scenario: copy fails for a missing source and creates no destination
     When the executable stdout is captured for "copy --source.protocol=file --source.file.path={workdir} --source.file.filename=missing.txt --dest.protocol=file --dest.file.path={workdir} --dest.file.filename=b.txt"
     Then the captured process should complete with exit code 3
-    And the stderr should contain "no such file or directory"
+    And the stderr should contain "Permanent IO error: No such file or directory"
     And a file "b.txt" should not exist in the working directory
 
   Scenario: list rejects a single file location
