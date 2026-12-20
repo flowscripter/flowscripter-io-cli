@@ -116,6 +116,9 @@ Common behaviour:
   installed.
 - During `list`, `copy`, `move` or `hash`, the first Ctrl-C stops gracefully and
   reports the result as stopped, and a second Ctrl-C cancels.
+- An IO error from a provider plugin is reported with its class:
+  `Permanent IO error: ...` will fail again, `Transient IO error, retrying
+  may succeed: ...` may not.
 - Operations a protocol does not support (e.g. `list` over `https`) fail with
   a "not supported by protocol" error.
 - Any required argument omitted on the command line is prompted for
@@ -145,6 +148,11 @@ one protocol, can be installed side by side:
 ```
 flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem
 ```
+
+Plugins declare `@flowscripter/pluggable-io-framework-api` as a peer
+dependency. At startup the CLI supplies its own copy of that package to every
+plugin (with `registerSharedModules`), so error classes such as
+`PermanentIOError` are the same class on both sides of the plugin boundary.
 
 ### Installed Files
 

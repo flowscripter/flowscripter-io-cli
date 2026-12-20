@@ -15,3 +15,4 @@ jobs:
     secrets: inherit
     with:
       executable-name: "flowscripter-io-cli"
+      autoload-package-json: true

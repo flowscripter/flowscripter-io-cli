@@ -4,7 +4,7 @@
 
 Ensure the executable is built:
 
-    bun build ../index.ts --compile --outfile executable
+    bun build ../index.ts --compile --compile-autoload-package-json --outfile executable
 
 Install requirements (virtual environment required):
 

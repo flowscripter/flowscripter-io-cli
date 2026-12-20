@@ -74,3 +74,12 @@ def step_impl(context, first, second):
     assert first in stdout or second in stdout, \
         'expected {!r} or {!r} in stdout {!r}'.format(first, second, stdout)
 
+
+
+@then('the plugin store should contain "{package}"')
+def step_impl(context, package):
+    # A second copy of a package the CLI also bundles, so the scenarios that
+    # check error classes exercise the shared module registration.
+    path = os.path.expanduser(os.path.join(
+        '~', '.flowscripter-io-cli', 'plugins', 'node_modules', *package.split('/')))
+    assert os.path.isdir(path), 'expected {!r} to exist'.format(path)
