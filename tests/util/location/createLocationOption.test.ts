@@ -43,12 +43,19 @@ const allKinds: TargetKind[] = ["entry", "container", "pattern"];
 const validationContext = {} as ValidationContext;
 
 function group(option: ComplexOption, protocol: string): ComplexOption {
-  return option.properties.find((property) => property.name === protocol) as ComplexOption;
+  return option.properties.find(
+    (property) => property.name === protocol,
+  ) as ComplexOption;
 }
 
 describe("createLocationOption", () => {
   test("is discriminated by protocol with one required group per protocol", () => {
-    const option = createLocationOption(registry, "source", "Source location", allKinds);
+    const option = createLocationOption(
+      registry,
+      "source",
+      "Source location",
+      allKinds,
+    );
 
     expect(option.name).toBe("source");
     expect(option.type).toBe(ComplexValueTypeName.COMPLEX);
@@ -79,14 +86,21 @@ describe("createLocationOption", () => {
             type: ValueTypeName.STRING,
             isOptional: true,
           },
-          { name: "pattern", description: "pattern", type: ValueTypeName.STRING, isOptional: true },
+          {
+            name: "pattern",
+            description: "pattern",
+            type: ValueTypeName.STRING,
+            isOptional: true,
+          },
         ],
       },
       {
         name: "https",
         description: "Location fields for the https protocol",
         type: ComplexValueTypeName.COMPLEX,
-        properties: [{ name: "url", description: "url", type: ValueTypeName.STRING }],
+        properties: [
+          { name: "url", description: "url", type: ValueTypeName.STRING },
+        ],
       },
       {
         name: "s3",
@@ -106,9 +120,15 @@ describe("createLocationOption", () => {
   });
 
   test("an entry-only location requires filename and offers no pattern", () => {
-    const file = group(createLocationOption(registry, "location", "Location", ["entry"]), "file");
+    const file = group(
+      createLocationOption(registry, "location", "Location", ["entry"]),
+      "file",
+    );
 
-    expect(file.properties.map((property) => property.name)).toEqual(["path", "filename"]);
+    expect(file.properties.map((property) => property.name)).toEqual([
+      "path",
+      "filename",
+    ]);
     expect(file.properties[1]).toEqual({
       name: "filename",
       description: "filename",
@@ -118,30 +138,49 @@ describe("createLocationOption", () => {
 
   test("an entry or container location offers no pattern and keeps filename optional", () => {
     const file = group(
-      createLocationOption(registry, "location", "Location", ["entry", "container"]),
+      createLocationOption(registry, "location", "Location", [
+        "entry",
+        "container",
+      ]),
       "file",
     );
 
-    expect(file.properties.map((property) => property.name)).toEqual(["path", "filename"]);
+    expect(file.properties.map((property) => property.name)).toEqual([
+      "path",
+      "filename",
+    ]);
     expect(file.properties[1]?.isOptional).toBe(true);
   });
 
   test("a group without the convention's fields is the same for every set of kinds", () => {
-    const kindSets: TargetKind[][] = [["entry"], ["entry", "container"], allKinds];
+    const kindSets: TargetKind[][] = [
+      ["entry"],
+      ["entry", "container"],
+      allKinds,
+    ];
     for (const kinds of kindSets) {
-      const option = createLocationOption(registry, "location", "Location", kinds);
+      const option = createLocationOption(
+        registry,
+        "location",
+        "Location",
+        kinds,
+      );
       expect(group(option, "https").properties).toEqual([
         { name: "url", description: "url", type: ValueTypeName.STRING },
       ]);
-      expect(group(option, "s3").properties.map((property) => property.name)).toEqual([
-        "bucket",
-        "secretAccessKey",
-      ]);
+      expect(
+        group(option, "s3").properties.map((property) => property.name),
+      ).toEqual(["bucket", "secretAccessKey"]);
     }
   });
 
   test("is optional with an empty protocol list when no provider is installed", () => {
-    const option = createLocationOption(createRegistry([]), "location", "Location", ["entry"]);
+    const option = createLocationOption(
+      createRegistry([]),
+      "location",
+      "Location",
+      ["entry"],
+    );
 
     expect(option.isOptional).toBe(true);
     expect(option.discriminator).toBe("protocol");
@@ -156,13 +195,20 @@ describe("createLocationOption", () => {
   });
 
   test("validates the selected protocol's group against its location schema", () => {
-    const { validate } = createLocationOption(registry, "source", "Source location", allKinds);
+    const { validate } = createLocationOption(
+      registry,
+      "source",
+      "Source location",
+      allKinds,
+    );
 
     expect(validate?.({ protocol: "file" }, validationContext)).toBeUndefined();
-    expect(validate?.({ protocol: "s3", s3: { bucket: "b" } }, validationContext)).toBeUndefined();
-    expect(validate?.({ protocol: "s3", file: { path: "/" } }, validationContext)).toStartWith(
-      "Invalid s3 location: bucket:",
-    );
+    expect(
+      validate?.({ protocol: "s3", s3: { bucket: "b" } }, validationContext),
+    ).toBeUndefined();
+    expect(
+      validate?.({ protocol: "s3", file: { path: "/" } }, validationContext),
+    ).toStartWith("Invalid s3 location: bucket:");
     expect(validate?.({ protocol: "ftp" }, validationContext)).toBe(
       'No provider installed for protocol "ftp"',
     );

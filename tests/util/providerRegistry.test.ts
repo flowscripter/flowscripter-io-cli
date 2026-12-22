@@ -27,7 +27,9 @@ describe("createProviderRegistry", () => {
 
 describe("createProviderRegistry with an empty plugin store", () => {
   test("discovers no protocols", async () => {
-    const pluginsPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-empty-plugins-"));
+    const pluginsPath = await mkdtemp(
+      join(tmpdir(), "flowscripter-io-cli-empty-plugins-"),
+    );
     try {
       const registry = await createProviderRegistry(pluginsPath);
       expect(registry.getProtocols()).toEqual([]);

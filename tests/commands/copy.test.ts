@@ -1,10 +1,28 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Icon } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  fileLocation,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createCopyCommand } from "../../src/commands/copy.ts";
 
@@ -75,6 +93,8 @@ describe("copy", () => {
         dest: fileLocation(root, { filename: "b.txt" }),
         "payload-kind": "native",
       }),
-    ).rejects.toThrow('No provider for protocol "file" with payload kind "native" (available: js)');
+    ).rejects.toThrow(
+      'No provider for protocol "file" with payload kind "native" (available: js)',
+    );
   });
 });

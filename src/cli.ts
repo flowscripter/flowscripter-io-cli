@@ -4,7 +4,10 @@ import {
   SyntaxHighlighterServiceProvider,
   launchMultiCommandCLI,
 } from "@flowscripter/dynamic-cli-framework";
-import { SupportedArch, SupportedOs } from "@flowscripter/dynamic-cli-framework-api";
+import {
+  SupportedArch,
+  SupportedOs,
+} from "@flowscripter/dynamic-cli-framework-api";
 import { createCopyCommand } from "./commands/copy.ts";
 import { createDeleteCommand } from "./commands/delete.ts";
 import { createGetPropertiesCommand } from "./commands/get-properties.ts";
@@ -86,7 +89,10 @@ export async function cli(): Promise<void> {
     "Example CLI for pluggable-io-framework.",
     "flowscripter-io-cli",
     packageJson.version,
-    [new PrettyPrinterServiceProvider(40), new SyntaxHighlighterServiceProvider(35)],
+    [
+      new PrettyPrinterServiceProvider(40),
+      new SyntaxHighlighterServiceProvider(35),
+    ],
     getCLIFeatureOptions(),
   );
 }

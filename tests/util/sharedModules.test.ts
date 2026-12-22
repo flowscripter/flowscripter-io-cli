@@ -3,21 +3,38 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PermanentIOError } from "@flowscripter/pluggable-io-framework-api";
-import { IO_API_PACKAGE, registerSharedIOApi } from "../../src/util/sharedModules.ts";
+import {
+  IO_API_PACKAGE,
+  registerSharedIOApi,
+} from "../../src/util/sharedModules.ts";
 
 describe("registerSharedIOApi", () => {
   let pluginsPath: string;
 
   beforeAll(async () => {
     // A plugin installed in its own prefix next to a second copy of the API package.
-    pluginsPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-shared-test-"));
-    const apiPath = join(pluginsPath, "node_modules", ...IO_API_PACKAGE.split("/"));
+    pluginsPath = await mkdtemp(
+      join(tmpdir(), "flowscripter-io-cli-shared-test-"),
+    );
+    const apiPath = join(
+      pluginsPath,
+      "node_modules",
+      ...IO_API_PACKAGE.split("/"),
+    );
     await mkdir(apiPath, { recursive: true });
     await writeFile(
       join(apiPath, "package.json"),
-      JSON.stringify({ name: IO_API_PACKAGE, version: "3.2.0", type: "module", main: "index.js" }),
+      JSON.stringify({
+        name: IO_API_PACKAGE,
+        version: "3.2.0",
+        type: "module",
+        main: "index.js",
+      }),
     );
-    await writeFile(join(apiPath, "index.js"), "export class PermanentIOError extends Error {}\n");
+    await writeFile(
+      join(apiPath, "index.js"),
+      "export class PermanentIOError extends Error {}\n",
+    );
     await writeFile(
       join(pluginsPath, "plugin.js"),
       `import { PermanentIOError } from "${IO_API_PACKAGE}";\n` +

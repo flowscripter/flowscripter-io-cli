@@ -1,7 +1,8 @@
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
-export const PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE = "pluggable-io-framework";
+export const PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE =
+  "pluggable-io-framework";
 
 /**
  * Local plugin install directory shared between the CLI's built-in plugin

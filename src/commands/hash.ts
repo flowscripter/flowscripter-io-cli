@@ -10,8 +10,14 @@ import {
   ValueTypeName,
 } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { type Item, PayloadKind } from "@flowscripter/pluggable-io-framework-api";
-import { initNativeLib, Sha256Hasher } from "@flowscripter/flowscripter-io-cli-hash-native";
+import {
+  type Item,
+  PayloadKind,
+} from "@flowscripter/pluggable-io-framework-api";
+import {
+  initNativeLib,
+  Sha256Hasher,
+} from "@flowscripter/flowscripter-io-cli-hash-native";
 import { createByteScale } from "../util/byteScale.ts";
 import { createLocationOption } from "../util/location/createLocationOption.ts";
 import { requireProvider } from "../util/requireProvider.ts";
@@ -36,7 +42,12 @@ export function createHashCommand(
     description: "Hash a file by piping its readable stream through a hasher",
     positionals: [],
     options: [
-      createLocationOption(registry, "location", "Location of the file to hash", ["entry"]),
+      createLocationOption(
+        registry,
+        "location",
+        "Location of the file to hash",
+        ["entry"],
+      ),
       {
         name: "algorithm",
         description: "Hash algorithm",
@@ -50,14 +61,21 @@ export function createHashCommand(
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
       requireProvider(registry);
-      const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
-      const shutdownService = context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService;
+      const printerService = context.getServiceById(
+        PRINTER_SERVICE_ID,
+      ) as PrinterService;
+      const shutdownService = context.getServiceById(
+        SHUTDOWN_SERVICE_ID,
+      ) as ShutdownService;
       const location = toStructuredLocation(argumentValues.location as Values);
       const algorithm = argumentValues.algorithm as string;
 
-      const { provider, target } = await registry.createProviderForLocation(location, {
-        kind: toPayloadKind(argumentValues["payload-kind"]),
-      });
+      const { provider, target } = await registry.createProviderForLocation(
+        location,
+        {
+          kind: toPayloadKind(argumentValues["payload-kind"]),
+        },
+      );
       try {
         if (target.kind !== "entry") {
           throw new Error("hash needs a single entry location");
@@ -74,7 +92,10 @@ export function createHashCommand(
         let bytesProcessed = 0;
         const onChunk = (chunkLength: number): void => {
           bytesProcessed += chunkLength;
-          printerService.updateProgressBar(progressHandle, byteScale.scale(bytesProcessed));
+          printerService.updateProgressBar(
+            progressHandle,
+            byteScale.scale(bytesProcessed),
+          );
         };
         let digestHex: string;
         let stopped: boolean;
@@ -156,7 +177,9 @@ async function hashWithBunCryptoHasher(
       onChunk(payload.data.byteLength);
     } else {
       payload.release();
-      throw new Error(`hash command only supports js-kind payloads for algorithm "${algorithm}"`);
+      throw new Error(
+        `hash command only supports js-kind payloads for algorithm "${algorithm}"`,
+      );
     }
   }
   return hasher.digest("hex");

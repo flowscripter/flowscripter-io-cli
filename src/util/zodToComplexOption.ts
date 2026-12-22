@@ -44,8 +44,13 @@ function unwrap(node: ZodNode): Unwrapped {
 }
 
 function toOption(name: string, schema: ZodNode): Option | ComplexOption {
-  const { node, isOptional, isSecret, description, defaultValue } = unwrap(schema);
-  const base = { name, description: description ?? name, ...(isOptional ? { isOptional } : {}) };
+  const { node, isOptional, isSecret, description, defaultValue } =
+    unwrap(schema);
+  const base = {
+    name,
+    description: description ?? name,
+    ...(isOptional ? { isOptional } : {}),
+  };
   const scalar = {
     ...base,
     ...(defaultValue === undefined
@@ -54,9 +59,15 @@ function toOption(name: string, schema: ZodNode): Option | ComplexOption {
   };
   switch (node.def.type) {
     case "string":
-      return { ...scalar, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.STRING };
+      return {
+        ...scalar,
+        type: isSecret ? ValueTypeName.SECRET : ValueTypeName.STRING,
+      };
     case "number":
-      return { ...scalar, type: isSecret ? ValueTypeName.SECRET : ValueTypeName.NUMBER };
+      return {
+        ...scalar,
+        type: isSecret ? ValueTypeName.SECRET : ValueTypeName.NUMBER,
+      };
     case "boolean":
       return { ...scalar, type: ValueTypeName.BOOLEAN };
     case "enum":
@@ -66,11 +77,17 @@ function toOption(name: string, schema: ZodNode): Option | ComplexOption {
         allowableValues: Object.values(node.def.entries ?? {}),
       };
     case "object":
-      return { ...base, type: ComplexValueTypeName.COMPLEX, properties: toOptions(node) };
+      return {
+        ...base,
+        type: ComplexValueTypeName.COMPLEX,
+        properties: toOptions(node),
+      };
     case "array": {
       const element = unwrap(node.def.element as ZodNode).node;
       if (element.def.type !== "object") {
-        throw new Error(`Unsupported array element type "${element.def.type}" for "${name}"`);
+        throw new Error(
+          `Unsupported array element type "${element.def.type}" for "${name}"`,
+        );
       }
       return {
         ...base,
@@ -80,7 +97,9 @@ function toOption(name: string, schema: ZodNode): Option | ComplexOption {
       };
     }
     default:
-      throw new Error(`Unsupported schema type "${node.def.type}" for "${name}"`);
+      throw new Error(
+        `Unsupported schema type "${node.def.type}" for "${name}"`,
+      );
   }
 }
 
@@ -101,7 +120,9 @@ function toOptions(node: ZodNode): ReadonlyArray<Option | ComplexOption> {
  * Record fields (free-form key/value maps) have no command line form and are
  * left out.
  */
-export function zodToComplexOption(schema: ZodType): ReadonlyArray<Option | ComplexOption> {
+export function zodToComplexOption(
+  schema: ZodType,
+): ReadonlyArray<Option | ComplexOption> {
   const { node } = unwrap(schema as unknown as ZodNode);
   if (node.def.type !== "object") {
     throw new Error(`Expected an object schema, got "${node.def.type}"`);

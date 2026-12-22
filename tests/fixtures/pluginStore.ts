@@ -1,7 +1,11 @@
 import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ComplexOption, SubCommand, Values } from "@flowscripter/dynamic-cli-framework";
+import type {
+  ComplexOption,
+  SubCommand,
+  Values,
+} from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import { createProviderRegistry } from "../../src/util/providerRegistry.ts";
 import { registerSharedIOApi } from "../../src/util/sharedModules.ts";
@@ -17,10 +21,19 @@ export async function installFilesystemPlugin(): Promise<{
   pluginsPath: string;
   cleanup: () => Promise<void>;
 }> {
-  const pluginsPath = await mkdtemp(join(tmpdir(), "flowscripter-io-cli-plugins-test-"));
+  const pluginsPath = await mkdtemp(
+    join(tmpdir(), "flowscripter-io-cli-plugins-test-"),
+  );
   await mkdir(join(pluginsPath, "@flowscripter"), { recursive: true });
   await symlink(
-    resolve(import.meta.dir, "..", "..", "node_modules", "@flowscripter", "io-plugin-filesystem"),
+    resolve(
+      import.meta.dir,
+      "..",
+      "..",
+      "node_modules",
+      "@flowscripter",
+      "io-plugin-filesystem",
+    ),
     join(pluginsPath, "@flowscripter", "io-plugin-filesystem"),
     "junction",
   );
@@ -44,9 +57,16 @@ export function fileLocation(path: string, fields: Values = {}): Values {
  * The `file` group fields a command's location option offers, as
  * `name` or `name?` when optional.
  */
-export function fileLocationFields(command: SubCommand, optionName: string): string[] {
-  const option = command.options.find((o) => o.name === optionName) as ComplexOption;
-  const file = option.properties.find((p) => p.name === "file") as ComplexOption;
+export function fileLocationFields(
+  command: SubCommand,
+  optionName: string,
+): string[] {
+  const option = command.options.find(
+    (o) => o.name === optionName,
+  ) as ComplexOption;
+  const file = option.properties.find(
+    (p) => p.name === "file",
+  ) as ComplexOption;
   return file.properties.map((p) => (p.isOptional ? `${p.name}?` : p.name));
 }
 

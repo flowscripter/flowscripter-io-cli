@@ -1,4 +1,12 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -37,7 +45,9 @@ describe("list", () => {
     await writeFile(join(root, "a.txt"), "hello");
     const { lines, context } = createStubContext();
 
-    await createListCommand(registry).execute(context, { location: fileLocation(root) });
+    await createListCommand(registry).execute(context, {
+      location: fileLocation(root),
+    });
 
     expect(lines.length).toBe(1);
     expect(JSON.parse(lines[0]!).path).toBe("a.txt");
@@ -57,7 +67,9 @@ describe("list", () => {
       regex: "\\.log$",
     });
 
-    expect(pattern.lines.map((line) => JSON.parse(line).path)).toEqual(["a.txt"]);
+    expect(pattern.lines.map((line) => JSON.parse(line).path)).toEqual([
+      "a.txt",
+    ]);
     expect(regex.lines.map((line) => JSON.parse(line).path)).toEqual(["b.log"]);
   });
 
@@ -66,32 +78,39 @@ describe("list", () => {
     const list = createListCommand(registry);
 
     await expect(
-      list.execute(context, { location: fileLocation(root, { filename: "a.txt" }) }),
+      list.execute(context, {
+        location: fileLocation(root, { filename: "a.txt" }),
+      }),
     ).rejects.toThrow("list needs a folder or pattern location");
     await expect(
-      list.execute(context, { location: fileLocation(root, { pattern: "*" }), regex: "a" }),
+      list.execute(context, {
+        location: fileLocation(root, { pattern: "*" }),
+        regex: "a",
+      }),
     ).rejects.toThrow("either a pattern location or --regex");
   });
 
   test("declares the location option for the installed protocols", () => {
     const list = createListCommand(registry);
-    const location = list.options.find((option) => option.name === "location") as unknown as {
+    const location = list.options.find(
+      (option) => option.name === "location",
+    ) as unknown as {
       properties: { name: string; allowableValues?: readonly unknown[] }[];
     };
     expect(location.properties[0]?.allowableValues).toEqual(["file"]);
   });
 
   test("offers the path/filename/pattern location fields", () => {
-    expect(fileLocationFields(createListCommand(registry), "location")).toEqual([
-      "path?",
-      "filename?",
-      "pattern?",
-    ]);
+    expect(fileLocationFields(createListCommand(registry), "location")).toEqual(
+      ["path?", "filename?", "pattern?"],
+    );
   });
 
   test("fails naming plugin:add when no provider is installed", async () => {
     const { context } = createStubContext();
-    await expect(createListCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+    await expect(
+      createListCommand(emptyRegistry).execute(context, {}),
+    ).rejects.toThrow(
       "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
     );
   });

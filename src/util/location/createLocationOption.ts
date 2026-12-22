@@ -23,7 +23,10 @@ function shapeGroup(
 ): ReadonlyArray<Option | ComplexOption> {
   const entryOnly = targetKinds.length === 1 && targetKinds[0] === "entry";
   return properties
-    .filter((property) => property.name !== "pattern" || targetKinds.includes("pattern"))
+    .filter(
+      (property) =>
+        property.name !== "pattern" || targetKinds.includes("pattern"),
+    )
     .map((property) => {
       if (!entryOnly || property.name !== "filename") {
         return property;
@@ -85,7 +88,9 @@ export function createLocationOption(
         return undefined;
       }
       const issues = result.error.issues.map((issue) =>
-        issue.path.length > 0 ? `${issue.path.join(".")}: ${issue.message}` : issue.message,
+        issue.path.length > 0
+          ? `${issue.path.join(".")}: ${issue.message}`
+          : issue.message,
       );
       return `Invalid ${protocol} location: ${issues.join("; ")}`;
     },

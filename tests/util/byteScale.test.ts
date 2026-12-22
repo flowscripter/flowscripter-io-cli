@@ -6,7 +6,10 @@ describe("pickByteUnit", () => {
     expect(pickByteUnit(500)).toEqual({ unit: "bytes", divisor: 1 });
     expect(pickByteUnit(1024)).toEqual({ unit: "KB", divisor: 1024 });
     expect(pickByteUnit(1024 ** 2)).toEqual({ unit: "MB", divisor: 1024 ** 2 });
-    expect(pickByteUnit(20_641_497_116)).toEqual({ unit: "GB", divisor: 1024 ** 3 });
+    expect(pickByteUnit(20_641_497_116)).toEqual({
+      unit: "GB",
+      divisor: 1024 ** 3,
+    });
   });
 });
 

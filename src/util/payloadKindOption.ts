@@ -1,4 +1,7 @@
-import { type Option, ValueTypeName } from "@flowscripter/dynamic-cli-framework";
+import {
+  type Option,
+  ValueTypeName,
+} from "@flowscripter/dynamic-cli-framework";
 import type { PayloadKind } from "@flowscripter/pluggable-io-framework-api";
 
 /**
@@ -16,5 +19,7 @@ export const payloadKindOption: Option = {
 
 /** The explicit `PayloadKind` for a `--payload-kind` value, or `undefined` for `auto`. */
 export function toPayloadKind(value: unknown): PayloadKind | undefined {
-  return value === undefined || value === "auto" ? undefined : (value as PayloadKind);
+  return value === undefined || value === "auto"
+    ? undefined
+    : (value as PayloadKind);
 }
