@@ -23,9 +23,13 @@ import { zodToComplexOption } from "../util/zodToComplexOption.ts";
  * holding that protocol's settable properties, e.g. `--properties.file.mode=384`.
  * Protocols without settable properties have no group.
  */
-function createPropertiesOption(registry: ProviderRegistry): ComplexOption | undefined {
+function createPropertiesOption(
+  registry: ProviderRegistry,
+): ComplexOption | undefined {
   const groups = registry.getProtocols().flatMap((protocol) => {
-    const properties = zodToComplexOption(registry.getFactory(protocol)!.settablePropertySchema);
+    const properties = zodToComplexOption(
+      registry.getFactory(protocol)!.settablePropertySchema,
+    );
     return properties.length === 0
       ? []
       : [
@@ -50,21 +54,28 @@ function createPropertiesOption(registry: ProviderRegistry): ComplexOption | und
   };
 }
 
-export function createSetPropertiesCommand(registry: ProviderRegistry): SubCommand {
+export function createSetPropertiesCommand(
+  registry: ProviderRegistry,
+): SubCommand {
   const propertiesOption = createPropertiesOption(registry);
   return {
     name: "set-properties",
     description: "Set properties of a file/folder",
     positionals: [],
     options: [
-      createLocationOption(registry, "location", "Location to modify", ["entry", "container"]),
+      createLocationOption(registry, "location", "Location to modify", [
+        "entry",
+        "container",
+      ]),
       {
         name: "last-modified",
         description: "Last modified time to apply, as an ISO 8601 date",
         type: ValueTypeName.STRING,
         isOptional: true,
         validate: (value) =>
-          Number.isNaN(Date.parse(value as string)) ? "must be an ISO 8601 date" : undefined,
+          Number.isNaN(Date.parse(value as string))
+            ? "must be an ISO 8601 date"
+            : undefined,
       },
       {
         name: "content-type",
@@ -76,22 +87,32 @@ export function createSetPropertiesCommand(registry: ProviderRegistry): SubComma
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
       requireProvider(registry);
-      const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
+      const printerService = context.getServiceById(
+        PRINTER_SERVICE_ID,
+      ) as PrinterService;
       const location = toStructuredLocation(argumentValues.location as Values);
-      const lastModified = argumentValues["last-modified"] as string | undefined;
+      const lastModified = argumentValues["last-modified"] as
+        string | undefined;
       const contentType = argumentValues["content-type"] as string | undefined;
-      const properties = (argumentValues.properties as Values | undefined)?.[location.protocol] as
-        | Values
-        | undefined;
+      const properties = (argumentValues.properties as Values | undefined)?.[
+        location.protocol
+      ] as Values | undefined;
       const changes: EntryPropertyChanges = {
-        ...(lastModified !== undefined ? { lastModified: new Date(lastModified) } : {}),
+        ...(lastModified !== undefined
+          ? { lastModified: new Date(lastModified) }
+          : {}),
         ...(contentType !== undefined ? { contentType } : {}),
         ...(properties !== undefined ? { properties } : {}),
       };
 
-      const { provider, target } = await registry.createProviderForLocation(location);
+      const { provider, target } =
+        await registry.createProviderForLocation(location);
       try {
-        const setProperties = requireOperation(provider, "setProperties", location.protocol);
+        const setProperties = requireOperation(
+          provider,
+          "setProperties",
+          location.protocol,
+        );
         const key = targetKey(target, "set-properties");
         await printerService.showSpinner(`Setting properties for ${key}...`);
         try {
@@ -99,7 +120,10 @@ export function createSetPropertiesCommand(registry: ProviderRegistry): SubComma
         } finally {
           await printerService.hideSpinner();
         }
-        await printerService.print(`Updated properties for ${key}\n`, Icon.SUCCESS);
+        await printerService.print(
+          `Updated properties for ${key}\n`,
+          Icon.SUCCESS,
+        );
       } finally {
         await provider[Symbol.asyncDispose]();
       }

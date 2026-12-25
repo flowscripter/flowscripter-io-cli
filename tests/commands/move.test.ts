@@ -1,10 +1,21 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Icon } from "@flowscripter/dynamic-cli-framework";
 import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
-import { fileLocation, installFilesystemPlugin } from "../fixtures/pluginStore.ts";
+import {
+  fileLocation,
+  installFilesystemPlugin,
+} from "../fixtures/pluginStore.ts";
 import { createStubContext } from "../fixtures/testContext.ts";
 import { createMoveCommand } from "../../src/commands/move.ts";
 

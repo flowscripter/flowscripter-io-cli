@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { SupportedArch, SupportedOs } from "@flowscripter/dynamic-cli-framework-api";
+import {
+  SupportedArch,
+  SupportedOs,
+} from "@flowscripter/dynamic-cli-framework-api";
 import { getCLIFeatureOptions } from "../src/cli.ts";
 
 describe("getCLIFeatureOptions", () => {
@@ -19,7 +22,8 @@ describe("getCLIFeatureOptions", () => {
   });
 
   test("supports only the platforms that have release assets", () => {
-    const platforms = getCLIFeatureOptions().upgradeLocationsConfig?.supportedPlatforms;
+    const platforms =
+      getCLIFeatureOptions().upgradeLocationsConfig?.supportedPlatforms;
     expect(platforms).toEqual([
       { os: SupportedOs.LINUX, arch: SupportedArch.X64 },
       { os: SupportedOs.LINUX, arch: SupportedArch.ARM64 },
@@ -27,7 +31,10 @@ describe("getCLIFeatureOptions", () => {
       { os: SupportedOs.WINDOWS, arch: SupportedArch.X64 },
       { os: SupportedOs.WINDOWS, arch: SupportedArch.ARM64 },
     ]);
-    expect(platforms).not.toContainEqual({ os: SupportedOs.MACOS, arch: SupportedArch.X64 });
+    expect(platforms).not.toContainEqual({
+      os: SupportedOs.MACOS,
+      arch: SupportedArch.X64,
+    });
   });
 
   test("points the upgrade locations at flowscripter-io-cli's own channels", () => {
@@ -41,7 +48,12 @@ describe("getCLIFeatureOptions", () => {
       scriptUrl:
         "https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli/main/script/install.sh",
     });
-    expect(config?.homebrew).toEqual({ tap: "flowscripter/tap", formula: "flowscripter-io-cli" });
-    expect(config?.winget).toEqual({ packageId: "Flowscripter.flowscripter-io-cli" });
+    expect(config?.homebrew).toEqual({
+      tap: "flowscripter/tap",
+      formula: "flowscripter-io-cli",
+    });
+    expect(config?.winget).toEqual({
+      packageId: "Flowscripter.flowscripter-io-cli",
+    });
   });
 });

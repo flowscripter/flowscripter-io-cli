@@ -118,7 +118,7 @@ Common behaviour:
   reports the result as stopped, and a second Ctrl-C cancels.
 - An IO error from a provider plugin is reported with its class:
   `Permanent IO error: ...` will fail again, `Transient IO error, retrying
-  may succeed: ...` may not.
+may succeed: ...` may not.
 - Operations a protocol does not support (e.g. `list` over `https`) fail with
   a "not supported by protocol" error.
 - Any required argument omitted on the command line is prompted for
@@ -132,7 +132,7 @@ Common behaviour:
   skipped with Enter. Prompted values are validated like command-line ones.
 - With no provider plugin installed, every command that takes a location
   exits with `No IO provider plugin is installed. Install one with:
-  flowscripter-io-cli plugin:add <package>` and prompts for nothing.
+flowscripter-io-cli plugin:add <package>` and prompts for nothing.
   `--help` and `plugin:add` still work.
 
 ## Provider Plugins
@@ -193,11 +193,17 @@ Test:
 
 Format:
 
-`bunx oxfmt`
+`bun fmt`
 
-Lint:
+Format check:
 
-`bunx oxlint index.ts src/ tests/`
+`bun fmt --check`
+
+Lint (warnings fail the check):
+
+`bun lint --max-warnings=0 index.ts src/ tests/`
+
+Formatting and linting use Bun's built-in `bun fmt` and `bun lint` with their default style and rules. Lint warnings fail the check, as they do in CI.
 
 ## Functional Tests
 

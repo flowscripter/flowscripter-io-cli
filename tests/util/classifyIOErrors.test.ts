@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import type { Context, SubCommand } from "@flowscripter/dynamic-cli-framework";
-import { PermanentIOError, TransientIOError } from "@flowscripter/pluggable-io-framework-api";
+import {
+  PermanentIOError,
+  TransientIOError,
+} from "@flowscripter/pluggable-io-framework-api";
 import { classifyIOErrors } from "../../src/util/classifyIOErrors.ts";
 
 function failingCommand(error: Error): SubCommand {
@@ -37,7 +40,9 @@ describe("classifyIOErrors", () => {
   test("reports a TransientIOError as worth retrying", async () => {
     const cause = new TransientIOError("timeout");
     const error = await errorOf(classifyIOErrors(failingCommand(cause)));
-    expect(error.message).toBe("Transient IO error, retrying may succeed: timeout");
+    expect(error.message).toBe(
+      "Transient IO error, retrying may succeed: timeout",
+    );
     expect(error.cause).toBe(cause);
   });
 

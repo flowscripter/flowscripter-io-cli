@@ -1,4 +1,12 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -25,11 +33,13 @@ beforeAll(async () => {
 afterAll(async () => {
   await cleanup();
   // Windows keeps the loaded native library locked until the process exits.
-  await rm(libPath, { recursive: true, force: true }).catch((error: unknown) => {
-    if (process.platform !== "win32") {
-      throw error;
-    }
-  });
+  await rm(libPath, { recursive: true, force: true }).catch(
+    (error: unknown) => {
+      if (process.platform !== "win32") {
+        throw error;
+      }
+    },
+  );
 });
 
 beforeEach(async () => {
@@ -45,7 +55,13 @@ describe("hash", () => {
     const algorithmOption = createHashCommand(registry, libPath).options.find(
       (option) => option.name === "algorithm",
     ) as { allowableValues?: readonly unknown[] } | undefined;
-    expect(algorithmOption?.allowableValues).toEqual(["sha1", "sha256", "sha384", "sha512", "md5"]);
+    expect(algorithmOption?.allowableValues).toEqual([
+      "sha1",
+      "sha256",
+      "sha384",
+      "sha512",
+      "md5",
+    ]);
   });
 
   test("hashes a file with the default algorithm using the native hasher", async () => {
@@ -57,7 +73,9 @@ describe("hash", () => {
       algorithm: "sha256",
     });
 
-    const expected = new Bun.CryptoHasher("sha256").update("hello").digest("hex");
+    const expected = new Bun.CryptoHasher("sha256")
+      .update("hello")
+      .digest("hex");
     expect(lines[0]).toBe(`${expected}  ${join(root, "a.txt")}\n`);
     expect(progressUpdates.at(-1)).toBe(5);
   });
@@ -72,7 +90,9 @@ describe("hash", () => {
     });
 
     const files = await readdir(libPath, { recursive: true });
-    expect(files.some((file) => file.includes("flowscripter_io_cli_hash_native"))).toBe(true);
+    expect(
+      files.some((file) => file.includes("flowscripter_io_cli_hash_native")),
+    ).toBe(true);
   });
 
   test("hashes a file with a non-sha256 algorithm via the Bun.CryptoHasher fallback", async () => {
@@ -101,16 +121,17 @@ describe("hash", () => {
   });
 
   test("offers the path/filename location fields", () => {
-    expect(fileLocationFields(createHashCommand(registry, libPath), "location")).toEqual([
-      "path?",
-      "filename",
-    ]);
+    expect(
+      fileLocationFields(createHashCommand(registry, libPath), "location"),
+    ).toEqual(["path?", "filename"]);
   });
 
   test("fails naming plugin:add when no provider is installed", async () => {
     const { context } = createStubContext();
     await expect(
-      createHashCommand(emptyRegistry, libPath).execute(context, { algorithm: "sha256" }),
+      createHashCommand(emptyRegistry, libPath).execute(context, {
+        algorithm: "sha256",
+      }),
     ).rejects.toThrow(
       "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
     );

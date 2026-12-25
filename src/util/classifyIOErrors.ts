@@ -1,5 +1,8 @@
 import type { SubCommand } from "@flowscripter/dynamic-cli-framework";
-import { PermanentIOError, TransientIOError } from "@flowscripter/pluggable-io-framework-api";
+import {
+  PermanentIOError,
+  TransientIOError,
+} from "@flowscripter/pluggable-io-framework-api";
 
 /**
  * Wraps a command so that an IO error thrown by a provider plugin is reported
@@ -14,12 +17,17 @@ export function classifyIOErrors(command: SubCommand): SubCommand {
         await command.execute(context, argumentValues);
       } catch (error) {
         if (error instanceof PermanentIOError) {
-          throw new Error(`Permanent IO error: ${error.message}`, { cause: error });
-        }
-        if (error instanceof TransientIOError) {
-          throw new Error(`Transient IO error, retrying may succeed: ${error.message}`, {
+          throw new Error(`Permanent IO error: ${error.message}`, {
             cause: error,
           });
+        }
+        if (error instanceof TransientIOError) {
+          throw new Error(
+            `Transient IO error, retrying may succeed: ${error.message}`,
+            {
+              cause: error,
+            },
+          );
         }
         throw error;
       }

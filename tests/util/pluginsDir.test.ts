@@ -1,7 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { getLibPath, getPluginsNodeModulesPath } from "../../src/util/pluginsDir.ts";
+import {
+  getLibPath,
+  getPluginsNodeModulesPath,
+} from "../../src/util/pluginsDir.ts";
 
 describe("pluginsDir", () => {
   test("plugins are installed under ~/.flowscripter-io-cli/plugins", () => {

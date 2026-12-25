@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { ComplexValueTypeName, ValueTypeName } from "@flowscripter/dynamic-cli-framework";
+import {
+  ComplexValueTypeName,
+  ValueTypeName,
+} from "@flowscripter/dynamic-cli-framework";
 import { z } from "zod";
 import { zodToComplexOption } from "../../src/util/zodToComplexOption.ts";
 
@@ -34,7 +37,12 @@ describe("zodToComplexOption", () => {
         isOptional: true,
         defaultValue: "/",
       },
-      { name: "filename", description: "filename", type: ValueTypeName.STRING, isOptional: true },
+      {
+        name: "filename",
+        description: "filename",
+        type: ValueTypeName.STRING,
+        isOptional: true,
+      },
       {
         name: "retries",
         description: "retries",
@@ -58,7 +66,12 @@ describe("zodToComplexOption", () => {
     );
 
     expect(properties).toEqual([
-      { name: "path", description: "Folder path", type: ValueTypeName.STRING, isOptional: true },
+      {
+        name: "path",
+        description: "Folder path",
+        type: ValueTypeName.STRING,
+        isOptional: true,
+      },
     ]);
   });
 
@@ -71,13 +84,25 @@ describe("zodToComplexOption", () => {
     );
 
     expect(properties).toEqual([
-      { name: "password", description: "password", type: ValueTypeName.SECRET, isOptional: true },
-      { name: "token", description: "token", type: ValueTypeName.SECRET, isOptional: true },
+      {
+        name: "password",
+        description: "password",
+        type: ValueTypeName.SECRET,
+        isOptional: true,
+      },
+      {
+        name: "token",
+        description: "token",
+        type: ValueTypeName.SECRET,
+        isOptional: true,
+      },
     ]);
   });
 
   test("converts enum fields to strings with allowable values", () => {
-    const properties = zodToComplexOption(z.object({ method: z.enum(["PUT", "POST"]) }));
+    const properties = zodToComplexOption(
+      z.object({ method: z.enum(["PUT", "POST"]) }),
+    );
 
     expect(properties).toEqual([
       {
@@ -93,7 +118,9 @@ describe("zodToComplexOption", () => {
     const properties = zodToComplexOption(
       z.object({
         auth: z.object({ username: z.string() }),
-        headers: z.array(z.object({ name: z.string(), value: z.string() })).optional(),
+        headers: z
+          .array(z.object({ name: z.string(), value: z.string() }))
+          .optional(),
       }),
     );
 
@@ -102,7 +129,13 @@ describe("zodToComplexOption", () => {
         name: "auth",
         description: "auth",
         type: ComplexValueTypeName.COMPLEX,
-        properties: [{ name: "username", description: "username", type: ValueTypeName.STRING }],
+        properties: [
+          {
+            name: "username",
+            description: "username",
+            type: ValueTypeName.STRING,
+          },
+        ],
       },
       {
         name: "headers",
@@ -123,26 +156,33 @@ describe("zodToComplexOption", () => {
       z.object({ path: z.string() }).refine((value) => value.path !== ""),
     );
 
-    expect(properties).toEqual([{ name: "path", description: "path", type: ValueTypeName.STRING }]);
+    expect(properties).toEqual([
+      { name: "path", description: "path", type: ValueTypeName.STRING },
+    ]);
   });
 
   test("rejects unsupported field types", () => {
     expect(() => zodToComplexOption(z.object({ when: z.date() }))).toThrow(
       'Unsupported schema type "date" for "when"',
     );
-    expect(() => zodToComplexOption(z.object({ tags: z.array(z.string()) }))).toThrow(
-      'Unsupported array element type "string" for "tags"',
-    );
+    expect(() =>
+      zodToComplexOption(z.object({ tags: z.array(z.string()) })),
+    ).toThrow('Unsupported array element type "string" for "tags"');
   });
 
   test("leaves out record fields", () => {
     const options = zodToComplexOption(
-      z.object({ name: z.string(), tags: z.record(z.string(), z.string()).optional() }),
+      z.object({
+        name: z.string(),
+        tags: z.record(z.string(), z.string()).optional(),
+      }),
     );
     expect(options.map((o) => o.name)).toEqual(["name"]);
   });
 
   test("rejects a non-object schema", () => {
-    expect(() => zodToComplexOption(z.string())).toThrow('Expected an object schema, got "string"');
+    expect(() => zodToComplexOption(z.string())).toThrow(
+      'Expected an object schema, got "string"',
+    );
   });
 });
