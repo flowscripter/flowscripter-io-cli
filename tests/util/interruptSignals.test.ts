@@ -48,7 +48,8 @@ describe("iterateUntilInterrupted", () => {
     using signals = createInterruptSignals(makeShutdownService([]));
     const items: number[] = [];
 
-    for await (const item of iterateUntilInterrupted(numbers(), signals)) items.push(item);
+    for await (const item of iterateUntilInterrupted(numbers(), signals))
+      items.push(item);
 
     expect(items).toEqual([1, 2, 3]);
   });

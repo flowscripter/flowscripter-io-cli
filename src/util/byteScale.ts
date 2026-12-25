@@ -6,9 +6,13 @@ const BYTE_UNITS: ReadonlyArray<{ unit: string; divisor: number }> = [
 ];
 
 /** Picks the largest unit that keeps `totalBytes` at 1 or more, so the scaled total isn't < 1. */
-export function pickByteUnit(totalBytes: number): { unit: string; divisor: number } {
+export function pickByteUnit(totalBytes: number): {
+  unit: string;
+  divisor: number;
+} {
   return (
-    BYTE_UNITS.find(({ divisor }) => totalBytes >= divisor) ?? BYTE_UNITS[BYTE_UNITS.length - 1]!
+    BYTE_UNITS.find(({ divisor }) => totalBytes >= divisor) ??
+    BYTE_UNITS[BYTE_UNITS.length - 1]!
   );
 }
 
@@ -30,7 +34,8 @@ export interface ByteScale {
 /** Scales byte counts against a fixed total into the largest sensible unit (bytes/KB/MB/GB). */
 export function createByteScale(totalBytes: number): ByteScale {
   const { unit, divisor } = pickByteUnit(totalBytes);
-  const scale = (bytes: number): number => Math.round((bytes / divisor) * 100) / 100;
+  const scale = (bytes: number): number =>
+    Math.round((bytes / divisor) * 100) / 100;
   const format = (value: number): string => `${value.toFixed(2)}${unit}`;
   const formatRate = (rate: number): string => {
     const bytesPerSecond = rate * divisor;

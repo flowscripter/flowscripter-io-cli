@@ -80,5 +80,12 @@ export function createStubContext(): StubPrinter {
     doesServiceExist: (id: string) => id in services,
   };
 
-  return { lines, icons, spinnerMessages, progressUpdates, longRunningModes, context };
+  return {
+    lines,
+    icons,
+    spinnerMessages,
+    progressUpdates,
+    longRunningModes,
+    context,
+  };
 }

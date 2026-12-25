@@ -49,19 +49,27 @@ export function createTransferCommand(
         "container",
         "pattern",
       ]),
-      createLocationOption(registry, "dest", "Destination location", ["entry", "container"]),
+      createLocationOption(registry, "dest", "Destination location", [
+        "entry",
+        "container",
+      ]),
       payloadKindOption,
     ],
     async execute(context: Context, argumentValues: Values): Promise<void> {
       requireProvider(registry);
-      const printerService = context.getServiceById(PRINTER_SERVICE_ID) as PrinterService;
-      const shutdownService = context.getServiceById(SHUTDOWN_SERVICE_ID) as ShutdownService;
+      const printerService = context.getServiceById(
+        PRINTER_SERVICE_ID,
+      ) as PrinterService;
+      const shutdownService = context.getServiceById(
+        SHUTDOWN_SERVICE_ID,
+      ) as ShutdownService;
 
-      const { source, dest, options } = await registry.createProvidersForTransfer(
-        toStructuredLocation(argumentValues.source as Values),
-        toStructuredLocation(argumentValues.dest as Values),
-        { kind: toPayloadKind(argumentValues["payload-kind"]) },
-      );
+      const { source, dest, options } =
+        await registry.createProvidersForTransfer(
+          toStructuredLocation(argumentValues.source as Values),
+          toStructuredLocation(argumentValues.dest as Values),
+          { kind: toPayloadKind(argumentValues["payload-kind"]) },
+        );
       const sourceName = describeTarget(source.target);
       const destName = describeTarget(dest.target);
       try {
@@ -73,7 +81,9 @@ export function createTransferCommand(
         };
         let result: TransferResult;
         if (source.target.kind === "entry") {
-          const { size } = await source.provider.getProperties(source.target.key);
+          const { size } = await source.provider.getProperties(
+            source.target.key,
+          );
           const byteScale = createByteScale(size ?? 100);
           const handle = await printerService.showProgressBar({
             message: `${verb.progress} ${sourceName}`,
@@ -82,16 +92,25 @@ export function createTransferCommand(
             formatRate: byteScale.formatRate,
           });
           try {
-            result = await verb.run(source.provider, source.target, dest.provider, dest.target, {
-              ...transferOptions,
-              telemetry: {
-                onProgress: (event) => {
-                  if (event.parentOperationId === undefined) {
-                    printerService.updateProgressBar(handle, byteScale.scale(event.bytesProcessed));
-                  }
+            result = await verb.run(
+              source.provider,
+              source.target,
+              dest.provider,
+              dest.target,
+              {
+                ...transferOptions,
+                telemetry: {
+                  onProgress: (event) => {
+                    if (event.parentOperationId === undefined) {
+                      printerService.updateProgressBar(
+                        handle,
+                        byteScale.scale(event.bytesProcessed),
+                      );
+                    }
+                  },
                 },
               },
-            });
+            );
           } finally {
             await printerService.hideProgressBar(handle);
           }
@@ -115,7 +134,10 @@ export function createTransferCommand(
             Icon.ALERT,
           );
         } else {
-          await printerService.print(`${verb.done} ${sourceName} to ${destName}\n`, Icon.SUCCESS);
+          await printerService.print(
+            `${verb.done} ${sourceName} to ${destName}\n`,
+            Icon.SUCCESS,
+          );
         }
         await printerService.print(`path: ${result.path}\n`);
       } finally {

@@ -1,4 +1,7 @@
-import { DefaultPluginManager, NpmPluginRepository } from "@flowscripter/dynamic-plugin-framework";
+import {
+  DefaultPluginManager,
+  NpmPluginRepository,
+} from "@flowscripter/dynamic-plugin-framework";
 import { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
 import {
   PLUGGABLE_IO_FRAMEWORK_PACKAGE_JSON_NAMESPACE,

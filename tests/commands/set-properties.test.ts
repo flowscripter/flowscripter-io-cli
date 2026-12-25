@@ -1,4 +1,12 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  test,
+} from "bun:test";
 import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -52,7 +60,9 @@ describe("set-properties", () => {
       expect(stats.mode & 0o777).toBe(0o600);
     }
     expect(stats.mtime.toISOString()).toBe("2020-01-02T03:04:05.000Z");
-    expect(spinnerMessages).toEqual([`Setting properties for ${join(root, "a.txt")}...`]);
+    expect(spinnerMessages).toEqual([
+      `Setting properties for ${join(root, "a.txt")}...`,
+    ]);
     expect(icons).toEqual([Icon.SUCCESS]);
   });
 
@@ -64,28 +74,35 @@ describe("set-properties", () => {
       properties: { name: string; properties: { name: string }[] }[];
     };
     expect(properties.properties.map((group) => group.name)).toEqual(["file"]);
-    expect(properties.properties[0]?.properties.map((property) => property.name)).toEqual(["mode"]);
+    expect(
+      properties.properties[0]?.properties.map((property) => property.name),
+    ).toEqual(["mode"]);
   });
 
   test("validates --last-modified", () => {
     const command = createSetPropertiesCommand(registry);
-    const lastModified = command.options.find((option) => option.name === "last-modified");
+    const lastModified = command.options.find(
+      (option) => option.name === "last-modified",
+    );
     expect(lastModified?.validate?.("not a date", validationContext)).toBe(
       "must be an ISO 8601 date",
     );
-    expect(lastModified?.validate?.("2020-01-02", validationContext)).toBeUndefined();
+    expect(
+      lastModified?.validate?.("2020-01-02", validationContext),
+    ).toBeUndefined();
   });
 
   test("offers the path/filename location fields", () => {
-    expect(fileLocationFields(createSetPropertiesCommand(registry), "location")).toEqual([
-      "path?",
-      "filename?",
-    ]);
+    expect(
+      fileLocationFields(createSetPropertiesCommand(registry), "location"),
+    ).toEqual(["path?", "filename?"]);
   });
 
   test("fails naming plugin:add when no provider is installed", async () => {
     const { context } = createStubContext();
-    await expect(createSetPropertiesCommand(emptyRegistry).execute(context, {})).rejects.toThrow(
+    await expect(
+      createSetPropertiesCommand(emptyRegistry).execute(context, {}),
+    ).rejects.toThrow(
       "No IO provider plugin is installed. Install one with: flowscripter-io-cli plugin:add <package>",
     );
   });
