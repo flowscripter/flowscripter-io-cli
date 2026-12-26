@@ -9,11 +9,12 @@
         "@flowscripter/dynamic-cli-framework-api": "^5.4.1",
         "@flowscripter/dynamic-plugin-framework": "^2.7.0",
         "@flowscripter/flowscripter-io-cli-hash-native": "^2.2.3",
-        "@flowscripter/pluggable-io-framework": "^2.3.0",
+        "@flowscripter/pluggable-io-framework": "^2.3.1",
         "@flowscripter/pluggable-io-framework-api": "^3.3.0",
         "zod": "^4.6.7",
       },
       "devDependencies": {
+        "@flowscripter/io-gateway-http": "^1.2.0",
         "@flowscripter/io-plugin-filesystem": "^2.2.3",
         "@types/bun": "^1.5.0",
         "@types/node": "^26.6.12",
@@ -34,9 +35,11 @@
 
     "@flowscripter/flowscripter-io-cli-hash-native": ["@flowscripter/flowscripter-io-cli-hash-native@2.2.3", "", { "dependencies": { "@flowscripter/bun-ffi-loader": "^1.4.2" }, "peerDependencies": { "typescript": "^7.1.2" } }, "sha512-4JfqGHgqlgOKe+CHcACtpGPTt23VK9DJ3/2Zr2e9Mlr0JefCKKDDL9yUwCsdZ5oUQNAtGXxfGyHpd9P+LhtSfA=="],
 
+    "@flowscripter/io-gateway-http": ["@flowscripter/io-gateway-http@1.2.0", "", { "dependencies": { "@flowscripter/pluggable-io-framework": "^2.3.0", "zod": "^4.6.7" }, "peerDependencies": { "@flowscripter/dynamic-plugin-framework": "*", "@flowscripter/pluggable-io-framework-api": "^3.3.0", "typescript": "^7.1.2" } }, "sha512-uWnYqqOfsYDmYRG5bVt/MEKZ80Rjzj+2czAaw7+aBjV5kjYoQ67wAo8uIv2mSc9hAUAfPiUB0oNEr7EVZGt55Q=="],
+
     "@flowscripter/io-plugin-filesystem": ["@flowscripter/io-plugin-filesystem@2.2.3", "", { "dependencies": { "zod": "^4.6.7" }, "peerDependencies": { "@flowscripter/dynamic-plugin-framework": "*", "@flowscripter/pluggable-io-framework-api": "^3.1.0", "typescript": "^7.1.2" } }, "sha512-a9PaLDtz6bCF9jHfJkte4ESLhtks/JYNmDL0akYdX/fm/ZSvv98MySvHGHj6pGPz5yOpdIWDALSPyFubn6OOrA=="],
 
-    "@flowscripter/pluggable-io-framework": ["@flowscripter/pluggable-io-framework@2.3.0", "", { "dependencies": { "@flowscripter/dynamic-plugin-framework": "^2.4.0", "@flowscripter/pluggable-io-framework-api": "^3.3.0" }, "peerDependencies": { "typescript": "^7.1.2" } }, "sha512-DiUQpZ4yPVbKAaMxU+I+SUcREVCq+yi+bNuKFY8UY9V8cX2C8SXNFecYsDeJ779mD9beE4Y0XMD5hEmAogDP9w=="],
+    "@flowscripter/pluggable-io-framework": ["@flowscripter/pluggable-io-framework@2.3.1", "", { "dependencies": { "@flowscripter/dynamic-plugin-framework": "^2.7.0", "@flowscripter/pluggable-io-framework-api": "^3.3.0" }, "peerDependencies": { "typescript": "^7.1.2" } }, "sha512-zwFp5PLkHMSdrbkDc/57WM73vWpNdMnKJnx3lKfRFEz+j10Mv7N3+rVPBklKzSGwlbA3YxiDR+GEMpa5mMa69w=="],
 
     "@flowscripter/pluggable-io-framework-api": ["@flowscripter/pluggable-io-framework-api@3.3.0", "", { "dependencies": { "zod": "^4.6.7", "zod-to-json-schema": "^3.25.2" }, "peerDependencies": { "typescript": "^7.1.2" } }, "sha512-QaGjnHyDn2Y+mwYq0MsGKHXKaekHVLLj8nOtosN6BPmv04V1Gpvsahclr8QcZqxs+JIUGpNugpycK/7/huMNiw=="],
 
