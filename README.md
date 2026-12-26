@@ -154,6 +154,13 @@ dependency. At startup the CLI supplies its own copy of that package to every
 plugin (with `registerSharedModules`), so error classes such as
 `PermanentIOError` are the same class on both sides of the plugin boundary.
 
+Gateway plugins such as
+[io-gateway-http](https://github.com/flowscripter/io-gateway-http) are
+installed the same way (`plugin:add @flowscripter/io-gateway-http`). They are
+discovered for the commands that serve native tools, which hand a tool a
+location it can open; no command uses one yet, so an installed gateway is
+not loaded and doesn't change the commands above.
+
 ### Installed Files
 
 Everything the CLI installs is kept under `~/.flowscripter-io-cli`:

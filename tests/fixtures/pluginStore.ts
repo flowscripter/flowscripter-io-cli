@@ -6,9 +6,36 @@ import type {
   SubCommand,
   Values,
 } from "@flowscripter/dynamic-cli-framework";
-import type { ProviderRegistry } from "@flowscripter/pluggable-io-framework";
+import type {
+  GatewayRegistry,
+  ProviderRegistry,
+} from "@flowscripter/pluggable-io-framework";
+import { createGatewayRegistry } from "../../src/util/gatewayRegistry.ts";
 import { createProviderRegistry } from "../../src/util/providerRegistry.ts";
 import { registerSharedIOApi } from "../../src/util/sharedModules.ts";
+
+async function createPluginStore(...packages: string[]): Promise<string> {
+  const pluginsPath = await mkdtemp(
+    join(tmpdir(), "flowscripter-io-cli-plugins-test-"),
+  );
+  await mkdir(join(pluginsPath, "@flowscripter"), { recursive: true });
+  for (const name of packages) {
+    await symlink(
+      resolve(
+        import.meta.dir,
+        "..",
+        "..",
+        "node_modules",
+        "@flowscripter",
+        name,
+      ),
+      join(pluginsPath, "@flowscripter", name),
+      "junction",
+    );
+  }
+  registerSharedIOApi();
+  return pluginsPath;
+}
 
 /**
  * Simulates `flowscripter-io-cli plugin:add @flowscripter/io-plugin-filesystem`
@@ -21,26 +48,39 @@ export async function installFilesystemPlugin(): Promise<{
   pluginsPath: string;
   cleanup: () => Promise<void>;
 }> {
-  const pluginsPath = await mkdtemp(
-    join(tmpdir(), "flowscripter-io-cli-plugins-test-"),
-  );
-  await mkdir(join(pluginsPath, "@flowscripter"), { recursive: true });
-  await symlink(
-    resolve(
-      import.meta.dir,
-      "..",
-      "..",
-      "node_modules",
-      "@flowscripter",
-      "io-plugin-filesystem",
-    ),
-    join(pluginsPath, "@flowscripter", "io-plugin-filesystem"),
-    "junction",
-  );
-  registerSharedIOApi();
+  const pluginsPath = await createPluginStore("io-plugin-filesystem");
   const registry = await createProviderRegistry(pluginsPath);
   return {
     registry,
+    pluginsPath,
+    cleanup: async () => {
+      await rm(pluginsPath, { recursive: true, force: true });
+    },
+  };
+}
+
+/**
+ * Simulates `plugin:add` of both `@flowscripter/io-gateway-http` and
+ * `@flowscripter/io-plugin-filesystem` (devDependencies purely for tests)
+ * into one temp plugin store, then discovers the providers and the gateways
+ * through the CLI's registries. Returns both, the store path and a cleanup
+ * function.
+ */
+export async function installGatewayPlugin(): Promise<{
+  providers: ProviderRegistry;
+  gateways: GatewayRegistry;
+  pluginsPath: string;
+  cleanup: () => Promise<void>;
+}> {
+  const pluginsPath = await createPluginStore(
+    "io-plugin-filesystem",
+    "io-gateway-http",
+  );
+  const providers = await createProviderRegistry(pluginsPath);
+  const gateways = await createGatewayRegistry(pluginsPath);
+  return {
+    providers,
+    gateways,
     pluginsPath,
     cleanup: async () => {
       await rm(pluginsPath, { recursive: true, force: true });
