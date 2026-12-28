@@ -9,3 +9,5 @@ jobs:
     uses: flowscripter/.github/.github/workflows/validate-bun-executable-pr.yml@v1
     with:
       autoload-package-json: true
+      aot: true
+      aot-allow-code-from-disk: true
